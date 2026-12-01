@@ -104,12 +104,12 @@ textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
 .feedback.miss,.scoreCard[data-rating="review"] .scoreLine strong{color:var(--caution)}
 .feedback.miss{background:var(--caution-bg);border-color:var(--caution)}
 .scoreCard[data-rating="pass"] .scoreLine strong,.atlasMeta .resumeLink{color:var(--accent)}
-::selection{background:#c9ded2;color:var(--heading)}
+::selection{background:var(--accent);color:var(--on-accent)}
 
 .studyBoard{display:grid;grid-template-columns:minmax(170px,.27fr) 1fr;border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden}
 .boardSummary{background:var(--tint);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;gap:10px;border-right:1px solid var(--line)}
 .boardSummary h2{font-size:1rem}.boardSummary p,.boardSummary>a{color:var(--muted);font-size:.88rem}.boardSummary p strong{color:var(--ink)}.boardSummary>a{margin-top:8px;color:var(--accent)}
-.completionRing{width:132px;aspect-ratio:1;border-radius:50%;padding:9px;background:conic-gradient(var(--accent) var(--portion),#cbd9cc 0)}
+.completionRing{width:132px;aspect-ratio:1;border-radius:50%;padding:9px;background:conic-gradient(var(--accent) var(--portion),var(--ring-track) 0)}
 .completionRing>div{height:100%;border-radius:50%;background:var(--tint);display:grid;align-content:center;justify-items:center}
 .completionRing strong{font-size:2.4rem;line-height:1.15;font-variant-numeric:tabular-nums}.completionRing small{font-size:1rem;margin-left:2px}.completionRing span{font-size:.8rem;color:var(--muted)}
 .boardDetail{min-width:0;padding:16px 24px 9px}.boardDetail table{margin:0}.boardDetail caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -118,7 +118,7 @@ textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
 .boardDetail .countLink{white-space:nowrap;font-variant-numeric:tabular-nums}.boardDetail tbody tr:last-child>*{border:0}
 .progressMetric{min-width:82px}.progressMetric>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
 .progressMetric strong{font-size:.9rem}.progressMetric small{font-size:.79rem;color:var(--muted)}.compactLabel{display:none}
-.progressMetric progress{--bar:#6a7d8b;display:block;appearance:none;width:100%;height:5px;margin-top:3px;overflow:hidden;border:0;border-radius:4px;background:var(--faint);color:var(--bar)}
+.progressMetric progress{--bar:var(--read-bar);display:block;appearance:none;width:100%;height:5px;margin-top:3px;overflow:hidden;border:0;border-radius:4px;background:var(--faint);color:var(--bar)}
 .doneMetric progress{--bar:var(--accent)}.progressMetric progress::-webkit-progress-bar{background:var(--faint)}
 .progressMetric progress::-webkit-progress-value{background:var(--bar);border-radius:4px}.progressMetric progress::-moz-progress-bar{background:var(--bar)}
 .boardKey{padding:7px 0;border-top:1px solid var(--faint);font-size:.86rem;color:var(--muted)}.boardKey summary{cursor:pointer}.boardKey p{max-width:72ch}
@@ -133,9 +133,110 @@ textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
  .countLink{font-size:.8rem}.boardDetail td:nth-child(4) .countLink::before{content:"面试 "}.boardDetail td:nth-child(5) .countLink::before{content:"待巩固 "}
  .boardDetail tr:last-child{border:0}
 }
-</style></head><body>
-<header><div class="top"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>情景研习室</div><nav aria-label="主导航"><button data-page="learn">学习台</button><button data-social-home>人情世故与情商</button><button data-page="interview">模拟面试</button><button data-page="resources">资源库</button><button data-page="review">测试复盘</button></nav></div></header>
-<div class="wrap"><div class="mast"><div><div class="eyebrow"><span class="line"></span>个人学习手册</div><h1 id="heading"></h1><p id="subtitle"></p></div><div class="progressCard"><div class="meterText"><span>已练情景</span><strong id="counter"></strong></div><div class="meter"><span id="fill"></span></div></div></div><main id="main"></main><footer>情景研习室 <span>学习记录保存在当前浏览器 · 情景题均为自拟练习</span></footer></div>
+
+:root{
+  --ring-track:#cbd9cc;--read-bar:#657b87;
+  --graph-0:#586e82;--graph-1:#847048;--graph-2:#85665c;--graph-3:#426c62;--graph-4:#736b82;
+}
+:is(:root[data-theme="blue"],.themeChip[data-palette="blue"]){
+  --canvas:#eef2f6;--paper:#ffffff;--surface:#f6f8fa;--tint:#e5effb;
+  --ink:#2c3743;--heading:#202b36;--muted:#526171;--line:#cbd5df;--faint:#dce3eb;--control:#7a8898;
+  --accent:#205fa2;--deep:#174978;--on-accent:#ffffff;--caution:#795619;--caution-bg:#fff3da;
+  --example-bg:#f0f5fa;--example-rule:#738da6;--ring-track:#c8d8e9;--read-bar:#647787;
+}
+:is(:root[data-theme="sand"],.themeChip[data-palette="sand"]){
+  --canvas:#f2ecd9;--paper:#fff9e9;--surface:#f8f2df;--tint:#efe5c9;
+  --ink:#364648;--heading:#283e40;--muted:#596352;--line:#d5ccb3;--faint:#e1d8c1;--control:#8c8067;
+  --accent:#80571f;--deep:#624315;--on-accent:#fff9e9;--caution:#855035;--caution-bg:#f7e8d6;
+  --example-bg:#edf0df;--example-rule:#818871;--ring-track:#dcd1b2;--read-bar:#607a77;
+}
+:is(:root[data-theme="night"],.themeChip[data-palette="night"]){
+  color-scheme:dark;
+  --canvas:#1a1c23;--paper:#23262e;--surface:#272a34;--tint:#303240;
+  --ink:#d8dae4;--heading:#edeef5;--muted:#b1b5c5;--line:#414552;--faint:#393d4a;--control:#777f94;
+  --accent:#b9b3f1;--deep:#d3cffa;--on-accent:#232137;--caution:#e6bf8d;--caution-bg:#392f29;
+  --example-bg:#2b303d;--example-rule:#8795b6;--ring-track:#47495d;--read-bar:#8fabc0;
+  --graph-0:#99b9d0;--graph-1:#c3a575;--graph-2:#c59e91;--graph-3:#8ebdaf;--graph-4:#b4a8d1;
+}
+.themeControl{position:relative;z-index:3;flex:none}.top nav{margin-left:auto}
+.themeControl>summary{cursor:pointer;display:flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:.88rem;list-style:none}
+.themeControl>summary::-webkit-details-marker{display:none}.themeControl>summary::before{content:"";width:.78em;height:.78em;border-radius:50%;background:linear-gradient(90deg,var(--accent) 50%,var(--paper) 50%);border:1px solid var(--accent)}
+.themeControl[open]>summary{background:var(--tint)}.themeChoices{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,90vw);padding:7px;background:var(--paper);border:1px solid var(--control);border-radius:10px;box-shadow:0 9px 24px #131c241e}
+.themeChoice{display:flex;align-items:center;gap:10px;padding:7px 8px;cursor:pointer;border-radius:6px}.themeChoice:hover,.themeChoice:focus-within{background:var(--surface)}
+.themeChoice input{margin:0;accent-color:var(--accent)}.themeChoice strong,.themeChoice small{display:block}.themeChoice small{font-size:.8rem;color:var(--muted)}
+.themeChip{margin-left:auto;width:49px;height:19px;border:1px solid var(--control);border-radius:5px;background:linear-gradient(90deg,var(--canvas) 34%,var(--ink) 34% 66%,var(--accent) 66%)}
+.themeChip[data-palette="sage"]{--canvas:#edf1ed;--ink:#2a3632;--accent:#385f54;--control:#7e8d83}
+@media(max-width:760px){.top{display:grid;grid-template-columns:1fr auto;padding:9px 0 0}.top .brand{width:auto}.top nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;margin:0}.themeControl{grid-column:2;grid-row:1}.themeChoices{top:calc(100% + 5px)}}
+
+html{scroll-behavior:auto}
+#heading:focus,#graphHeading:focus,#projectHeading:focus,#test:focus{outline:none!important}
+#notice:not(:empty){inset:12px max(16px,4vw) auto auto;transform:none;max-width:min(340px,88vw);pointer-events:none;z-index:5}
+.conceptRecall{margin:0 0 14px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.conceptRecall>summary{padding:12px 16px;cursor:pointer;font-weight:650;color:var(--accent)}
+.conceptRecall .teachPaper{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.cover a{color:var(--on-accent);font-weight:650}
+@media(min-width:781px){.readingLayout>.syllabus{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-width:thin}}
+.reviewBar,.firstSteps{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.reviewBar nav,.kgDirections{display:flex;gap:8px;flex-wrap:wrap}
+.reviewBar nav a,.firstSteps a{padding:8px 12px;border-radius:6px;text-decoration:none}
+.reviewBar nav a[aria-current],.reviewBar nav a:hover,.firstSteps a:hover{background:var(--tint)}
+.reviewBar nav a[aria-current]{font-weight:700;box-shadow:inset 0 -2px var(--accent)}
+.reviewPane>h2,.reviewPane section>h2{margin:0 0 12px}
+.firstSteps{justify-content:flex-start;background:var(--paper);padding:9px 13px;border:1px solid var(--line);border-radius:8px}
+.scoreCard h4{margin:14px 0 2px}.pointRows label{display:block;cursor:pointer}
+.pointRows input{accent-color:var(--accent)}.coverCount{color:var(--accent);font-weight:650;white-space:nowrap}
+.legacyGrade{color:var(--muted)}.resourceAttr{background:var(--tint);color:var(--accent)}
+.kgSearch input:focus-visible{outline:none!important}.kgSearch:focus-within{outline:2px solid var(--accent)}
+.kgDirections{padding-bottom:10px}.kgDirections a{font-size:.86rem}
+.kgResultGroup h3{font-size:.87rem;color:var(--muted);padding-top:8px}
+.kgResultGroup a{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--faint)}
+.kgResultGroup a small{color:var(--muted);text-align:right}
+#studyArchive{max-width:min(620px,94vw);max-height:85dvh;border:1px solid var(--control);border-radius:12px;padding:20px;background:var(--paper);color:var(--ink)}
+#studyArchive::backdrop{background:#15192388}
+.archiveHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.archiveReset{margin-top:17px;border-top:1px solid var(--line);padding-top:10px}
+.archiveReset>[hidden]{display:none}
+#archiveFile{width:100%;max-width:280px;display:block;margin:3px 0;color:var(--muted)}
+</style><script>(()=>{
+  const choices=[
+    ["sage","雾绿","灰绿色底，适合日常学习"],
+    ["blue","雾蓝","参考 GitHub Primer，适合进度和表格"],
+    ["sand","暖纸","参考 Solarized Light，适合长文阅读"],
+    ["night","夜紫","参考 Linear，适合暗光下练习"]
+  ];
+  const valid=value=>choices.some(([id])=>id===value);
+  const preference="study-room-color-theme-v1";
+  const url=new URL(location.href);
+  let initial=url.searchParams.get("theme");
+  if(!valid(initial)){try{initial=localStorage.getItem(preference)}catch{}}
+  function apply(value){
+    document.documentElement.dataset.theme=valid(value)?value:"sage";
+    document.querySelector('meta[name="theme-color"]').content=
+      getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim();
+  }
+  function save(value){try{localStorage.setItem(preference,value)}catch{}}
+  apply(initial);
+  if(valid(url.searchParams.get("theme")))save(initial);
+  document.addEventListener("DOMContentLoaded",()=>{
+    const picker=document.querySelector(".themeControl"),panel=picker.querySelector(".themeChoices");
+    panel.innerHTML=choices.map(([id,name,help])=>'<label class="themeChoice"><input type="radio" name="siteTheme" value="'+id+'"><span><strong>'+name+'</strong><small>'+help+'</small></span><i class="themeChip" data-palette="'+id+'" aria-hidden="true"></i></label>').join("");
+    function sync(){for(const input of panel.querySelectorAll("input"))input.checked=input.value===document.documentElement.dataset.theme}
+    sync();
+    panel.addEventListener("change",e=>{
+      const id=e.target.value;if(!valid(id))return;
+      apply(id);save(id);
+      const current=new URL(location.href);
+      if(current.searchParams.has("theme")){current.searchParams.delete("theme");try{history.replaceState(null,"",current)}catch{}}
+    });
+    document.addEventListener("click",e=>{if(picker.open&&!picker.contains(e.target))picker.open=false});
+    document.addEventListener("keydown",e=>{if(picker.open&&e.key==="Escape"){picker.open=false;picker.querySelector("summary").focus()}});
+    window.addEventListener("storage",e=>{if(e.key===preference){apply(e.newValue);sync()}});
+  });
+})();
+</script></head><body>
+<header><div class="top"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>情景研习室</div><nav aria-label="主导航"><button data-page="learn">学习台</button><button data-social-home>人情世故与情商</button><button data-page="interview">模拟面试</button><button data-page="resources">资源库</button><button data-page="review">测试复盘</button></nav><details class="themeControl"><summary>配色</summary><div class="themeChoices" role="group" aria-label="选择全站配色"></div></details></div></header>
+<div class="wrap"><div class="mast"><div><div class="eyebrow"><span class="line"></span>个人学习手册</div><h1 id="heading" tabindex="-1"></h1><p id="subtitle"></p></div><div class="progressCard"><div class="meterText"><span>已练情景</span><strong id="counter"></strong></div><div class="meter"><span id="fill"></span></div></div></div><main id="main"></main><footer>情景研习室 <span>学习记录保存在当前浏览器 · 情景题均为自拟练习</span></footer></div>
+<dialog id="studyArchive" aria-labelledby="archiveTitle"><form method="dialog" class="archiveHeader"><h2 id="archiveTitle">学习档案</h2><button class="plain" value="close" autofocus>关闭</button></form><p>JSON 备份可用于换设备或恢复数据。导入时会询问是否替换当前记录。</p><div class="row"><button type="button" class="primary" data-archive-action="json">下载 JSON 备份</button><label class="buttonLink" for="archiveFile">选择 JSON 文件<input id="archiveFile" type="file" accept="application/json,.json"></label><button type="button" class="plain" data-archive-action="markdown">导出 Markdown 复盘笔记</button></div><div class="archiveReset"><button type="button" class="linkbtn" data-archive-action="reset">清空学习数据</button><div data-reset-confirm hidden><p>这会清空此浏览器的作答、草稿、错题和学习进度。建议先下载备份。</p><div class="row"><button class="plain" data-archive-action="cancel">取消</button><button class="plain" data-archive-action="confirm">确认清空</button></div></div></div><p role="status" aria-live="polite"></p></dialog>
 <div id="notice" role="status" aria-live="polite"></div><script>const resources={"0.0": {"url": "https://higher.smartedu.cn/course/6a974f5eb44e493c766c3f45", "t": "商务数据分析与应用｜江苏经贸职业技术学院", "d": "中文课程。先看运营数据分析模块，用自己的订单指标替换课堂案例。观看、作业及证书权限以开课期为准。", "k": "课程", "track": 0}, "0.1": {"url": "https://support.google.com/analytics/answer/11828307?Hl=en", "t": "Google Analytics Academy｜分析基础", "d": "官方免费电子课程，部分内容需登录。练事件、用户、会话的区别，给每个指标写分母。", "k": "课程", "track": 0}, "0.2": {"url": "https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset?hl=zh-CN", "t": "GA4 电商公开数据集｜Google", "d": "公开的脱敏样本，按页面用 BigQuery 沙盒练浏览、加购和购买。区分事件次数与去重人数，不把样本营收当真实经营结果。", "k": "数据集", "track": 0}, "0.3": {"url": "https://amplitude.com/product-led-growth-challenge", "t": "Amplitude Academy｜产品增长、留存与实验", "d": "免费课程搭配免费演示账户。比较同一周首次使用产品的两批人，解释整体留存与分群留存为何方向不同。", "k": "课程", "track": 0}, "0.4": {"url": "https://amplitude.com/explore-demo", "t": "Amplitude 演示环境", "d": "直接操作预置样本，练一张漏斗和一张留存图；写明观察窗口及回访事件。", "k": "练习环境", "track": 0}, "0.5": {"url": "https://www.udacity.com/course/ab-testing--ud257", "t": "Udacity｜Introduction to A/B Testing", "d": "标注 Free Course。按假设、实验单位、主指标、护栏和观察期做一次实验设计。", "k": "课程", "track": 0}, "0.6": {"url": "https://academy.hubspot.com/courses/digital-marketing", "t": "HubSpot Academy｜Digital Marketing", "d": "免费注册课程。把渠道触达、内容、转化串起来，用毛利和成本评估一次拉新。", "k": "课程", "track": 0}, "0.7": {"url": "https://school.oceanengine.com/premium/course/7057416072860794917", "t": "巨量学｜商家入门基础系列", "d": "中文平台补充。看抖音商家的真实操作和术语；登录、具体章节权限以页面为准。", "k": "课程", "track": 0}, "0.8": {"url": "https://poizon.jobs.feishu.cn/578078/m/position/7685976792059185471/detail", "t": "得物｜交易履约体验运营", "d": "当届岗位。把物流受损、到货时效和用户反馈联系起来，识别产品、商家、仓配各能采取什么动作。", "k": "岗位", "track": 0}, "0.9": {"url": "https://campus.dewu.com/578078/position/7670393441515800882/detail", "t": "得物｜人群策略运营", "d": "当届岗位。分层、标签、实验、复购同在一份职责中；准备一次分群策略评估。", "k": "岗位", "track": 0}, "0.10": {"url": "https://careers.pddglobalhr.com/campus/grad/detail?positionId=e22c34bf-9ef6-431b-a739-a4e94387413d", "t": "拼多多｜区域业务运营", "d": "读社群团长方向的获客和业绩要求，判断岗位是否符合自己的压力偏好。", "k": "岗位", "track": 0}, "1.0": {"url": "https://www.nowcoder.com/feed/main/detail/5d9da065f38d4cc5be6d074c0159c31e?sourceSSR=users", "t": "蚂蚁数据分析暑期实习｜当事人复盘", "d": "支付宝异动归因群面。作者反思分析维度太多、重点不够清楚；练三分钟只讲最大贡献项和下一步。", "k": "面经与题单", "track": 0}, "1.1": {"url": "https://www.nowcoder.com/discuss/353156460706209792?urlSource=sitemap", "t": "阿里数分暑期实习｜当事人复盘", "d": "业务面问到了指标、看板设计和专项分析价值。选一个自己做过的项目，说明谁看数据、据此做什么决策、怎样验证效果。", "k": "面经与题单", "track": 0}, "1.2": {"url": "https://www.nowcoder.com/discuss/353155633073561600?sourceSSR=users", "t": "字节、小红书、滴滴、B站、美团数分｜多公司记录", "d": "横向看同一候选人的不同场景题。选两个产品，同一个留存指标分别如何解释？", "k": "面经与题单", "track": 0}, "1.3": {"url": "https://www.nowcoder.com/discuss/353157166943117312?sourceSSR=dynamic", "t": "数分求职 Happy Ending｜实习到秋招", "d": "看实习如何影响方向选择，提炼个人贡献及导师反馈；意向书数量只代表作者。", "k": "面经与题单", "track": 0}, "1.4": {"url": "https://www.nowcoder.com/discuss/353159582790918144", "t": "数分秋招回顾 Day 3｜业务分析题整理", "d": "作者整理指标、异动、策略题。选“支付到签收如何提速”，沿仓储、运输、配送拆耗时。", "k": "面经与题单", "track": 0}, "1.5": {"url": "https://www.nowcoder.com/discuss/353156313616162816?urlSource=sitemap", "t": "腾讯暑期数分转产品运营｜多轮记录", "d": "从数据工作转到产运。练把同一项目分别讲成分析交付和运营动作。", "k": "面经与题单", "track": 0}, "1.6": {"url": "https://www.nowcoder.com/discuss/353156898637684736", "t": "字节用户增长一面｜失利复盘", "d": "候选人忘了自己实习用过的分层维度。为每个简历项目写清分层依据与误判代价。", "k": "面经与题单", "track": 0}, "1.7": {"url": "https://www.nowcoder.com/discuss/480137083722444800?sourceSSR=users", "t": "美团产品运营｜两轮面试复盘", "d": "被追问业务指标、市场判断及用户洞察。准备一次有证据的用户问题分析。", "k": "面经与题单", "track": 0}, "1.8": {"url": "https://www.nowcoder.com/feed/main/detail/553af1482d2b4585ae5de733f373430e", "t": "字节电商运营实习｜个人面经", "d": "从内容运营和用户需求入手，练用评论、行为数据和实访交叉验证需求。", "k": "面经与题单", "track": 0}, "1.9": {"url": "https://www.nowcoder.com/discuss/798588302935773184?sourceSSR=post", "t": "美团商家运营｜公开题单", "d": "练签约开票流程、商家分层、指标波动；题单适合模拟，不能证明考题频率。", "k": "面经与题单", "track": 0}, "1.10": {"url": "https://www.nowcoder.com/feed/main/detail/e755711c7445471e8dbbd0af076cd6d7", "t": "京东商家运营｜公开题单", "d": "把活动预算、商家分层、售后和经营指标写到同一张活动方案。", "k": "面经与题单", "track": 0}, "1.11": {"url": "https://www.nowcoder.com/discuss/796412634286292992?sourceSSR=post", "t": "字节商家运营｜公开题单", "d": "练商家动销和分层策略；给每个分层配一个动作、一项成本和停止条件。", "k": "面经与题单", "track": 0}, "2.0": {"url": "https://shanghai.chinatax.gov.cn/tax/xxgk/rsxx/202610/t481763.html", "t": "2027 国考公告｜上海税务局转载", "d": "核对报名、确认缴费、准考证、笔试、面试、体检考察和公示。行测120分钟、申论180分钟。", "k": "公告与大纲", "track": 1}, "2.1": {"url": "https://shanghai.chinatax.gov.cn/tax/xxgk/rsxx/202610/t481764.html", "t": "2027 国考报考指南｜上海税务局", "d": "整理报考资格与应届条件。自己的毕业时间、专业名称和代码要按2028当年职位表复核。", "k": "公告与大纲", "track": 1}, "2.2": {"url": "https://ah.huatu.com/2026/1014/3291644.html", "t": "2027 国考公共科目大纲｜公告转载", "d": "按政治理论、常识、言语、数量、判断、资料六模块建错题表，申论按职位类别练。", "k": "公告与大纲", "track": 1}, "2.3": {"url": "https://www.xinhuanet.com/politics/20261129/bd649c11b5b24a39ad9230b0af4cc29c/c.html", "t": "新华社｜本届笔试举行", "d": "核实届别和考试已经举行；考后感受与正式成绩分开看。", "k": "考情报道", "track": 1}, "2.4": {"url": "https://www.sina.cn/news/detail/5370685448785848.html", "t": "第一次国考结束｜考生自述", "d": "平时限时训练未做完，考场仍未做完；申论自述偏向抄材料。练完整120分钟和手写整卷。", "k": "考生复盘", "track": 1}, "2.5": {"url": "https://news.ifeng.com/c/8yRpnDYKyOh", "t": "湖北大学考点采访｜极目新闻", "d": "小陈谈陌生图推与政策题，小游谈未见过的图形；贺同学谈国考后的地域与省考选择。", "k": "考情报道", "track": 1}, "2.6": {"url": "https://feng.ifeng.com/c/8yT3XvwJ8Rw", "t": "北京青年报考点报道｜考生小黄等", "d": "复杂图形及时间压力。每场模拟记录哪一道导致后面整组没时间。", "k": "考情报道", "track": 1}, "2.7": {"url": "https://finance.sina.com.cn/jjxw/2026-11-30/doc-inkanstr0015749.shtml", "t": "扬子晚报南京考点｜考生对作文的反馈", "d": "副省卷面对一对看似矛盾的要求，简单搬材料很难论证；用同一案例说明在什么条件下采取不同做法。", "k": "考情报道", "track": 1}, "2.8": {"url": "https://k.sina.com.cn/article_2028810631_m78ed318703301attn.html", "t": "南华视频考后汇总｜新浪转载", "d": "言语、定义判断阅读负担与资料计算感受。汇总中的同一视频转发只计一次。", "k": "考情报道", "track": 1}, "2.9": {"url": "https://www.sina.cn/news/detail/5370561271170068.html", "t": "考后讨论｜资料分析体感不同", "d": "主持讨论的公开帖，不是得分记录。与“计算量大”的反馈并读，回到自己的计时数据。", "k": "考生复盘", "track": 1}, "2.10": {"url": "https://www.ctdsb.net/c1476_202611/2917841.html", "t": "极目新闻晚间考情分析｜含教研访谈", "d": "政治理论与产业治理场景、不同申论卷的侧重点。与同媒体早间采访可能重合。", "k": "考情报道", "track": 1}, "2.11": {"url": "https://kaoweilai.cn/zhenti-2027-gk-shenlun-zf-huiyi.html", "t": "行政执法申论｜考生回忆题整理", "d": "用题干练角色、对象、任务与限制，回忆有出入的分值不要背。", "k": "回忆题", "track": 1}, "3.0": {"url": "https://www.bilibili.com/cheese/play/ep47203", "t": "花生十三｜行测三模块基础入门", "d": "课程页标付费。适合用资料、数量、判断诊断后挑章节；数据基础好可直接练限时资料，不必从头重听。", "k": "课程与讲义", "track": 1}, "3.1": {"url": "https://www.bilibili.com/cheese/play/ep1094097", "t": "花生十三｜资料分析系统班", "d": "付费课程，对增长、比重和比较法薄弱时按需选。与基础课内容可能重叠。", "k": "课程与讲义", "track": 1}, "3.2": {"url": "https://www.bilibili.com/video/BV1zv41137cn/", "t": "阿里木江｜判断推理系统课", "d": "B站公开视频入口。优先练论证、条件翻译和图推分类，用陌生年份真题检验。", "k": "课程与讲义", "track": 1}, "3.3": {"url": "https://www.bilibili.com/read/cv21581907/", "t": "阿里木江｜言语理解与表达目录", "d": "从语境、中心句和选项差异入手；每题为最迷惑的错误项写一句排除理由。", "k": "课程与讲义", "track": 1}, "3.4": {"url": "https://gkimg.buzhi.com/Uploads/ueditor/file/20200303/1583207054383499.pdf?height=&width=", "t": "花木君｜公开申论练习讲义", "d": "免费公开 PDF，可先做限字练习，再核对如何用材料支撑判断。", "k": "课程与讲义", "track": 1}, "3.5": {"url": "https://study.buzhi.com/course/vip/updateLog?cid=1", "t": "花木君｜步知申论课程目录", "d": "平台课程含会员内容。优先选概括、综合分析、公文，先独立手写再对照。", "k": "课程与讲义", "track": 1}, "4.0": {"url": "https://career.nankai.edu.cn/recruitment/content/type/2/id/6085.html", "t": "韶音｜供应链数据分析、需求计划、用户体验", "d": "供应链数据分析、用户体验明确列统计学；需求计划列数据科学、数学等优先。物控另列供应链等专业。逐岗位判断。", "k": "招聘与专业条件", "track": 3}, "4.1": {"url": "https://jdjywpt.jlu.edu.cn/mportal/recruit/details?id=0c8c3c731e4d46c1944f1dc2b02a3763", "t": "韶音｜吉林大学转载的毕业窗口", "d": "与南开转载交叉核对，公告面向2027年1月至2028年12月毕业者。到官网确认具体岗位状态。", "k": "招聘与专业条件", "track": 3}, "4.2": {"url": "https://career.hebut.edu.cn/home/correcruit/content/id/79602.html", "t": "泉峰科技｜生产计划专员", "d": "招2人，本科及以上，明确列统计学。涉及订单评审、计划编排和库存消耗，准备周计划和缺料情景题。", "k": "招聘与专业条件", "track": 3}, "4.3": {"url": "https://ec.ucas.edu.cn/2027jdfzp.pdf", "t": "京东方｜供应链类岗位和专业表", "d": "采购企划、采购交付等所在大类接受统计学；城市、具体岗位要求另核。", "k": "招聘与专业条件", "track": 3}, "4.4": {"url": "https://jobs.tiangong.edu.cn/correcruit/content/id/55676.html", "t": "长安汽车｜数字化及市场职类", "d": "数字化类含数据运营；品牌市场类含客户体验研究，也含销售。按细分职责筛。", "k": "招聘与专业条件", "track": 3}, "4.5": {"url": "https://career.hebut.edu.cn/Upload/file/20261006/1791252161885963.pdf", "t": "朝晖股份｜PMC、采购管理", "d": "两项要求硕士及以上并接受理学等。先确认自己的学位门类，查看工作地点等要求。", "k": "招聘与专业条件", "track": 3}, "4.6": {"url": "https://job.ncepu.edu.cn/zpgg/f0ceefd4b9314a9fbb6b80d721cd6ba8.htm", "t": "华鲲振宇｜供应链计划和履约", "d": "职责写到需求预测、主计划、物料、紧急交付。了解具体分工和夜间响应。", "k": "招聘与专业条件", "track": 3}, "4.7": {"url": "https://learning.sap.com/courses/discovering-the-basics-of-s-4hana-manufacturing", "t": "SAP Learning｜制造基础", "d": "按业务订单、生产计划、物料需求和执行流程学习。系统实操环境另看权限。", "k": "课程", "track": 3}, "4.8": {"url": "https://www.chinaooc.com.cn/course/63bc97edaf1f1b5d3ecf58f4", "t": "智慧教育平台｜生产管理课程", "d": "中文模块覆盖主生产计划、物料需求、产能、采购与库存，适合先学业务逻辑。", "k": "课程", "track": 3}, "4.9": {"url": "https://www.jmp.com/en/online-statistics-course", "t": "JMP｜工业问题的统计思维", "d": "免费课程，练过程变异、质量改进与实验。能解释控制限和规格限的区别。", "k": "课程", "track": 3}, "5.0": {"url": "https://www.nowcoder.com/discuss/353159432987156480", "t": "华为春招客户经理｜2022 个人面经", "d": "看转岗动机、政企业务理解与面试沟通。业务条线或面试流程以后会变。", "k": "个人经验", "track": 2}, "5.1": {"url": "https://www.nowcoder.com/discuss/353156435615883264", "t": "美的智造、GE医疗销售、华为客户经理｜跨岗位复盘", "d": "对照技术业务交界与直接销售在现场问答上的差异。", "k": "个人经验", "track": 2}, "5.2": {"url": "https://www.cnblogs.com/TomSunshine/articles/17933247.html", "t": "软件闲话｜售前调研", "d": "实务长文。重点读客户经理与顾问如何分工，高层与使用部门分别想解决什么。", "k": "实务经验", "track": 2}, "5.3": {"url": "https://www.nowcoder.com/discuss/353155947524726784", "t": "售前工程师｜社招面经合集", "d": "当作情景题练，社招经验深度和应届岗要求不同。", "k": "面经与题单", "track": 2}, "5.4": {"url": "https://www.nowcoder.com/discuss/409079031088402433", "t": "帆软项目实施｜2022 届员工个人经验", "d": "注意该作者有内推、是211本科，数据库和自学任务值得借鉴，个人经历不能证明双非录用率。", "k": "个人经验", "track": 2}, "5.5": {"url": "https://www.nowcoder.com/discuss/353157416466456576", "t": "明源、汉得、金蝶 ERP 实施｜社招面经合集", "d": "看实施顾问要解释的业务流程。为制造客户画一份现状与目标流程。", "k": "面经与题单", "track": 2}, "5.6": {"url": "https://join.fanruan.com/job-interpretation", "t": "帆软｜官方岗位解读", "d": "将从业者叙述与公司岗位分工对读，核对销售和技术岗位各承担什么。", "k": "岗位", "track": 2}, "5.7": {"url": "https://handbook.gitlab.com/handbook/customer-experience/csm/onboarding/", "t": "GitLab Handbook｜客户上线", "d": "免费企业手册。照着写交接、启动会、客户目标和成功标准，适合售后实施。", "k": "实务手册", "track": 2}, "5.8": {"url": "https://www.mheducation.com/highered/mhp/product/spin-selling.html", "t": "Neil Rackham｜SPIN Selling", "d": "商业书，出版社介绍可读。练现状、问题、影响、解决价值四类提问。", "k": "图书", "track": 2}, "5.9": {"url": "https://www.simonandschuster.com/books/The-Mom-Test/Rob-Fitzpatrick/9798893312560", "t": "Rob Fitzpatrick｜The Mom Test", "d": "商业书。用最近一次实际事件访谈客户，减少诱导性提问。", "k": "图书", "track": 2}, "5.10": {"url": "https://penguinrandomhousehighereducation.com/book/?isbn=9781591845812", "t": "Dixon 等｜The Effortless Experience", "d": "商业书。分析重复联系、转交和重复描述给客户带来的负担，适合服务与售后。", "k": "图书", "track": 2}};
 const tracks=["数分与互联网运营","2028 国考","销售与售前售后"];
 // Each lesson includes a case, decision method, two exercises, a written task and resource IDs.
@@ -2505,12 +2606,16 @@ const attempts=x=>saved.history.filter(a=>a.id===x);
 const latest=x=>attempts(x).at(-1);
 function toast(msg){const box=document.getElementById("notice");box.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>box.textContent="",2400)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(saved));persistent=true}catch(e){persistent=false;toast("浏览器未能保存，本次记录仅在当前页面有效。")}}
-function jump(x,retry=false){setRoute("#lesson/"+x);id=x;saved.lastCoursePath="lesson/"+x;saved.last=x;saved.lastVisit=true;if(retry)saved.drafts[x]={a:[null,null],w:""};persist();page="lesson";render();if(retry)document.getElementById("test").scrollIntoView();else window.scrollTo(0,0)}
+function jump(x,retry=false){
+ if(retry){saved.drafts[x]={a:[null,null],w:""};persist()}
+ openRoute("lesson/"+x);
+ if(retry)document.getElementById("test")?.scrollIntoView({behavior:"instant"});
+}
 function shell(){document.querySelector('.progressCard').hidden=page==='learn';document.querySelector(".meterText span").textContent="已练情景";const meta={interview:["情景模拟面试",""],course:["课程知识树",""],concept:["课程学习",""],project:["业务实训",""],learn:["情景学习台","从业务知识到工作交付"],lesson:["课程学习",getLesson(id).title],resources:["学习资源库","按方向、类型或关键词查找课程、经验帖、公告和书籍。"],review:["测试复盘","回看每次作答、错因和行动，把还不熟的情景再练一次。"]};
 document.querySelector("#heading").textContent=meta[page][0];document.querySelector("#subtitle").textContent=meta[page][1];
 const n=new Set(saved.history.map(a=>a.id)).size;if(page==="lesson" && id.startsWith("4-")){document.querySelector("#heading").textContent="人情世故与情商";document.querySelector("#subtitle").textContent="从一段具体对话开始，练习表达、倾听、边界和事后补救。"}
 document.querySelector("#counter").textContent=n+" / "+total;document.querySelector("#fill").style.width=100*n/total+"%";
-const social=page==="lesson" && id.startsWith("4-");const entry=document.querySelector("[data-social-home]");entry.classList.toggle("active",social);if(social)entry.setAttribute("aria-current","page");else entry.removeAttribute("aria-current");
+const social=location.hash==="#social";const entry=document.querySelector("[data-social-home]");entry.classList.toggle("active",social);if(social)entry.setAttribute("aria-current","page");else entry.removeAttribute("aria-current");
 document.querySelectorAll("[data-page]").forEach(b=>{b.classList.toggle("active",b.dataset.page===(["course","concept","project","lesson"].includes(page)?"learn":page)&&!social);if(b.dataset.page===(["course","concept","project","lesson"].includes(page)?"learn":page)&&!social)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
 function sidebar(){return '<aside><div class="sidehead">课程目录</div>'+trackOrder.map(t=>{const ls=courses[t];const open=Number(id.split("-")[0])===t;return '<button class="track '+(open?"chosen":"")+'" data-track="'+t+'" aria-expanded="'+open+'">'+tracks[t]+' <small>'+ls.filter((_,i)=>latest(t+"-"+i)).length+' / '+ls.length+'</small></button>'+(open?'<div class="lessonList">'+ls.map((l,i)=>{let x=t+"-"+i;return '<button data-lesson="'+x+'" class="'+(x===id?"here":"")+'" '+(x===id?'aria-current="step"':'')+'><span aria-hidden="true" class="disc '+(latest(x)?"done":"")+'"></span>'+esc(l.title)+'</button>'}).join("")+'</div>':"")}).join("")+'</aside>'}
 function questions(l,d){return l.qs.map(([q,opts],i)=>'<fieldset class="question"><legend>'+(i+1)+'. '+esc(q)+'</legend>'+opts.split("|").map((opt,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'" required '+(d.a[i]===j?"checked":"")+'>'+esc(opt)+'</label>').join("")+'</fieldset>').join("")}
@@ -2524,27 +2629,28 @@ function lessonView(){const l=getLesson(id),t=Number(id.split("-")[0]),a=latest(
 const table=l.data?'<div class="tableBox"><table aria-label="情景数据">'+l.data.map((row,i)=>'<tr>'+row.map(c=>i?'<td>'+esc(c)+'</td>':'<th scope="col">'+esc(c)+'</th>').join("")+'</tr>').join("")+'</table></div>':"";
 let next=ids[ids.indexOf(id)+1];
 const node=lessonConcept(id);
-main.innerHTML=trail(t,courseTrees[t][node.chapter].name)+'<div class="courseColumns readingLayout"><aside class="syllabus card"><h2>本方向知识树</h2>'+treeMarkup(t,node.key,true)+'</aside><div>'+readNode(node)+manufacturingGuide(t)+'<article class="paper"><div class="cover" id="cover"><div class="kicker">'+tracks[t]+'　/　'+esc(l.type)+'</div><h2>'+esc(l.title)+'</h2><p>'+esc(l.case)+'</p></div><div class="body">'+table+'<h3>怎样处理这个情景</h3><ol class="method">'+l.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>'+provenance(id)+'</div></article><section class="card" id="test"><div class="cardTitle"><h3>'+(graded?'测试结果与复盘':'随堂测试')+'</h3><span class="tag">'+(graded?'客观题 '+a.score+' / 2':'2 道选择 · 1 项实作')+'</span></div>'+(graded?result(a)+noteForm(a)+'<div class="row"><button class="plain" data-retry="'+id+'">重做本节</button>'+(next?'<button class="primary" data-lesson="'+next+'">学习下一节</button>':'<button class="primary" data-page="review">查看复盘记录</button>')+'</div>':'<form id="quiz">'+questions(l,d)+'<label class="label" for="written">情景实作 · '+esc(l.task)+'</label><textarea required id="written" placeholder="写下你会怎样回答或行动，再与参考作答对照。">'+esc(d.w)+'</textarea><div class="row"><button class="primary">提交并查看解析</button><span class="saved">实作由你对照要点自评</span></div></form>')+'</section><section class="card">'+(practiceTopic[id]?'<div class="paired"><strong>本节配套情景题 · '+practiceSize(id)+' 道</strong><button class="primary" data-paired="'+id+'">开始本节情景面试</button></div>':'')+'<h3>本节延伸阅读</h3><div class="resourceLinks">'+l.refs.split(" ").map(k=>'<a href="'+esc(resources[k].url)+'" target="_blank" rel="noopener noreferrer">'+esc(resources[k].t)+'</a>').join("")+'</div></section></div></div>';
+main.innerHTML=trail(t,courseTrees[t][node.chapter].name)+'<div class="courseColumns readingLayout"><aside class="syllabus card"><h2>本方向知识树</h2>'+treeMarkup(t,node.key,true)+'</aside><div>'+'<details class="conceptRecall"><summary>回顾前置概念 · '+esc(node.name)+'</summary>'+readNode(node)+'</details>' +'<article class="paper"><div class="cover" id="cover"><div class="kicker">'+tracks[t]+'　/　'+esc(l.type)+'</div><h2>'+esc(l.title)+'</h2><p>'+esc(l.case)+'</p><div class="row"><a href="#test" data-study-anchor="test">直接做随堂测试</a></div></div><div class="body">'+table+'<h3>怎样处理这个情景</h3><ol class="method">'+l.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol>'+provenance(id)+'</div></article>'+manufacturingGuide(t)+'<section class="card" id="test"><div class="cardTitle"><h3>'+(graded?'测试结果与复盘':'随堂测试')+'</h3><span class="tag">'+(graded?'客观题 '+a.score+' / 2':'2 道选择 · 1 项实作')+'</span></div>'+(graded?result(a)+noteForm(a)+'<div class="row"><button class="plain" data-retry="'+id+'">重做本节</button>'+(next?'<button class="primary" data-lesson="'+next+'">学习下一节</button>':'<button class="primary" data-page="review">查看复盘记录</button>')+'</div>':'<form id="quiz">'+questions(l,d)+'<label class="label" for="written">情景实作 · '+esc(l.task)+'</label><textarea required id="written" placeholder="写下你会怎样回答或行动，再与参考作答对照。">'+esc(d.w)+'</textarea><div class="row"><button class="primary">提交并查看解析</button><span class="saved">实作由你对照要点自评</span></div></form>')+'</section><section class="card">'+(practiceTopic[id]?'<div class="paired"><strong>本节配套情景题 · '+practiceSize(id)+' 道</strong><button class="primary" data-paired="'+id+'">开始本节情景面试</button></div>':'')+'<h3>本节延伸阅读</h3><div class="resourceLinks">'+l.refs.split(" ").map(k=>'<a href="'+esc(resources[k].url)+'" target="_blank" rel="noopener noreferrer">'+esc(resources[k].t)+'</a>').join("")+'</div></section></div></div>';
 }
-function matches(){const rows=Object.values(resources).filter(r=>(libTrack===""||+libTrack===r.track)&&(!kind||kind===r.k)&&(!search||(r.t+" "+r.d+" "+r.k).toLowerCase().includes(search.toLowerCase())));document.querySelector("#matches").textContent=rows.length+" 项资源";document.querySelector(".library").innerHTML=rows.length?rows.map(r=>'<article class="source"><span class="tag">'+esc(r.k)+'</span> <span class="count">'+tracks[r.track]+'</span><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.t)+'</a><p>'+esc(r.d)+'</p></article>').join(""):'<p class="empty">没有匹配资源，可换个关键词或调整筛选。</p>'}
-function resourcesView(){main.innerHTML='<div class="filters"><label>方向<select id="lt"><option value="">全部方向</option>'+trackOrder.map(i=>[tracks[i],i]).map(([v,i])=>'<option value="'+i+'" '+(libTrack===String(i)?"selected":"")+'>'+v+'</option>').join("")+'</select></label><label>类型<select id="kind"><option value="">全部类型</option>'+[...new Set(Object.values(resources).map(r=>r.k))].map(v=>'<option '+(kind===v?"selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label><label>搜索<input type="search" id="search" value="'+esc(search)+'" placeholder="如：资料分析、商家、售前"></label><span id="matches" role="status"></span></div><div class="library"></div>';matches()}
-function reviewView(){const all=[...saved.history].reverse(),needs=a=>a.score<2||["还缺要点","需要重写"].includes(a.self);
+function matches(){const rows=Object.values(resources).filter(r=>(libTrack===""||+libTrack===r.track)&&(!kind||kind===resourceType(r))&&(!search||(r.t+" "+r.d+" "+r.k+" "+resourceType(r)).toLowerCase().includes(search.toLowerCase())));document.querySelector("#matches").textContent=rows.length+" 项资源";document.querySelector(".library").innerHTML=rows.length?rows.map(r=>'<article class="source"><span class="tag">'+esc(resourceType(r))+'</span> '+resourceTags(r).map(tag=>'<span class="tag resourceAttr">'+esc(tag)+'</span> ').join('')+'<span class="count">'+tracks[r.track]+'</span><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.t)+'</a><p>'+esc(r.d)+'</p></article>').join(""):'<p class="empty">没有匹配资源，可换个关键词或调整筛选。</p>'}
+function resourcesView(){main.innerHTML='<div class="filters"><label>方向<select id="lt"><option value="">全部方向</option>'+trackOrder.map(i=>[tracks[i],i]).map(([v,i])=>'<option value="'+i+'" '+(libTrack===String(i)?"selected":"")+'>'+v+'</option>').join("")+'</select></label><label>类型<select id="kind"><option value="">全部类型</option>'+resourceTypes.map(([label])=>label).map(v=>'<option '+(kind===v?"selected":"")+'>'+esc(v)+'</option>').join("")+'</select></label><label>搜索<input type="search" id="search" value="'+esc(search)+'" placeholder="如：资料分析、商家、售前"></label><span id="matches" role="status"></span></div><div class="library"></div>';matches()}
+function quizReviewMarkup(){const all=[...saved.history].reverse(),needs=a=>a.score<2||["还缺要点","需要重写"].includes(a.self);
 const rows=reviewFilter==="pending"?all.filter(a=>a===latest(a.id)&&needs(a)):all;
-main.innerHTML=roundReviewLinks()+'<div class="practiceBanner"><div><strong>专题问答记录</strong><span>回看你的主答、追答和逐项自评。</span></div><button class="plain" data-open-interview>查看面试复盘</button></div><div class="filters"><label>复盘范围<select id="rf"><option value="all">全部作答</option><option value="pending" '+(reviewFilter==="pending"?"selected":"")+'>当前待巩固</option></select></label><span>'+rows.length+' 条记录</span></div><div class="entries">'+(rows.length?rows.map(a=>{const l=getLesson(a.id);return '<article class="entry"><div class="kicker">'+tracks[+a.id.split("-")[0]]+' · '+new Date(a.time).toLocaleString("zh-CN",{hour12:false})+'</div><h3>'+esc(l.title)+'</h3><span class="tag">客观题 '+a.score+' / 2</span> <span class="count">实作：'+esc(a.self)+'</span><details><summary>查看作答、解析与复盘笔记</summary>'+result(a)+'<p class="label">错因与下次行动</p><p class="long">'+esc(a.note||"尚未填写")+'</p><button class="plain" data-edit="'+a.time+'">编辑本次复盘</button><div id="edit'+a.time+'"></div></details><div class="row"><button class="plain" data-retry="'+a.id+'">重做这个情景</button></div></article>'}).join(""):'<div class="empty">'+(all.length?"当前没有待巩固的情景。":"完成任意一节测试后，这里会保存作答、解析和复盘笔记。")+' <button class="linkbtn" data-page="learn">回到学习台</button></div>')+'</div>'}
+return '<h2>随堂测记录</h2><div class="filters"><label>复盘范围<select id="rf"><option value="all">全部作答</option><option value="pending" '+(reviewFilter==="pending"?"selected":"")+'>当前待巩固</option></select></label><span>'+rows.length+' 条记录</span></div><div class="entries">'+(rows.length?rows.map(a=>{const l=getLesson(a.id);return '<article class="entry"><div class="kicker">'+tracks[+a.id.split("-")[0]]+' · '+new Date(a.time).toLocaleString("zh-CN",{hour12:false})+'</div><h3>'+esc(l.title)+'</h3><span class="tag">客观题 '+a.score+' / 2</span> <span class="count">实作：'+esc(a.self)+'</span><details><summary>查看作答、解析与复盘笔记</summary>'+result(a)+'<p class="label">错因与下次行动</p><p class="long">'+esc(a.note||"尚未填写")+'</p><button class="plain" data-edit="'+a.time+'">编辑本次复盘</button><div id="edit'+a.time+'"></div></details><div class="row"><button class="plain" data-retry="'+a.id+'">重做这个情景</button></div></article>'}).join(""):'<div class="empty">'+(all.length?"当前没有待巩固的情景。":"完成任意一节测试后，这里会保存作答、解析和复盘笔记。")+' <button class="linkbtn" data-page="learn">回到学习台</button></div>')+'</div>'}
 function render(){document.getElementById("homeGraph")?._stopCourseMap?.();shell();if(page==="learn")dashboard();else if(page==="course")directionView();else if(page==="concept")nodeView();else if(page==="project")projectView();else if(page==="lesson")lessonView();else if(page==="resources")resourcesView();else if(page==="interview")interviewView();else reviewView()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset;
 if(s.socialHome!==undefined){openRoute("social")}
 else if(s.paired){openRoute("practice/"+s.paired)}
 else if(s.banktrack!==undefined)openRoute("bank/"+s.banktrack);
 else if(s.page){openRoute(s.page)}
-else if(s.track!==undefined){if(Number(id.split("-")[0])!==Number(s.track)){jump(s.track+"-0");window.scrollTo(0,0)}}
-else if(s.lesson)jump(s.lesson);else if(s.retry)jump(s.retry,true);else if(s.edit){document.querySelectorAll(".editor").forEach(n=>n.remove());const a=saved.history.find(x=>x.time===+s.edit);document.getElementById("edit"+s.edit).innerHTML='<div class="editor">'+noteForm(a)+'<button class="plain" data-page="review">完成编辑</button></div>'}});
+else if(s.track!==undefined){if(Number(id.split("-")[0])!==Number(s.track))jump(s.track+"-0")}
+else if(s.closeNote!==undefined){const editor=b.closest(".editor"),detail=editor.closest("details");editor.remove();detail.querySelector("summary").focus({preventScroll:true})}
+else if(s.lesson)jump(s.lesson);else if(s.retry)jump(s.retry,true);else if(s.edit){document.querySelectorAll(".editor").forEach(n=>n.remove());const a=saved.history.find(x=>x.time===+s.edit);document.getElementById("edit"+s.edit).innerHTML='<div class="editor">'+noteForm(a)+'<button class="plain" data-close-note>完成编辑</button></div>'}});
 function capture(e){const el=e.target;if(el.closest("#quiz")){let d=saved.drafts[id]||{a:[null,null],w:""};if(el.name==="q0"||el.name==="q1")d.a[+el.name.slice(1)]=+el.value;else if(el.id==="written")d.w=el.value;saved.drafts[id]=d;persist()}
 else if(el.id==="note"||el.id==="self"){const a=saved.history.find(x=>x.time===Number(el.dataset.at));if(a){a[el.id]=el.value;persist()}}
 else if(el.id==="search"){search=el.value;matches()}}
 document.addEventListener("input",capture);document.addEventListener("change",e=>{const el=e.target;if(el.id==="lt"){libTrack=el.value;matches()}else if(el.id==="kind"){kind=el.value;matches()}else if(el.id==="rf"){reviewFilter=el.value;reviewView()}else if(el.id==="self")capture(e)});
 document.addEventListener("submit",e=>{if(e.target.id!=="quiz")return;e.preventDefault();const form=e.target, l=getLesson(id), answers=[0,1].map(i=>Number(new FormData(form).get("q"+i)));let written=form.querySelector("textarea");if(!written.value.trim()){written.focus();toast("先写下你的情景作答。");return}
-const score=l.qs.filter((q,i)=>q[2]===answers[i]).length;recordNode(lessonConcept(id).key,2);saved.history.push({id,time:Date.now(),a:answers,w:written.value.trim(),score,note:"",self:"待自评"});delete saved.drafts[id];persist();render();document.querySelector("#test").scrollIntoView();toast("已完成本次测试")});
+const score=l.qs.filter((q,i)=>q[2]===answers[i]).length;recordNode(lessonConcept(id).key,2);saved.history.push({id,time:Date.now(),a:answers,w:written.value.trim(),score,note:"",self:"待自评"});delete saved.drafts[id];persist();render();document.querySelector("#test").scrollIntoView({behavior:"instant"});toast("已完成本次测试")});
 
 
 const interviewKey="study-room-interview-v1";
@@ -2554,7 +2660,7 @@ function saveBook(){try{localStorage.setItem(interviewKey,JSON.stringify(book))}
 function records(x){return book.logs.filter(r=>r.id===x)}
 function lastRun(x){return records(x).at(-1)}
 function draft(x){return book.draft[x]||(book.draft[x]={stage:0,answer:"",follow:"",angle:"case",note:"",ticks:[false,false,false]})}
-function enterQuestion(x){setRoute("#question/"+x);current=x;book.cursor=x;bankTrack=bankMap[x].track;bankSub="question";saveBook();interviewView();window.scrollTo(0,0)}
+function enterQuestion(x){openRoute("question/"+x)}
 function remember(x){const e=document.querySelector("#"+x);return e?e.value.trim():""}
 function clipLabel(s){const a=Array.from(s.trim());return a.length>65?a.slice(0,65).join("")+"…":s.trim()}
 function probeOf(q,d){const excerpt=clipLabel(d.answer.split(/[。！？\n]/).find(v=>v.trim())||d.answer);
@@ -2574,7 +2680,7 @@ function interviewView(){
   const counter=document.querySelector("#counter");counter.textContent=new Set(book.logs.map(x=>x.id)).size+" / "+n;document.querySelector(".meterText span").textContent="已复盘题目";document.querySelector("#fill").style.width=(new Set(book.logs.map(x=>x.id)).size*100/n)+"%";
   const tabs='<div class="bankTools"><button class="plain" data-iv="hub">随机面试首页</button><button class="plain" data-iv="sources">面经与资料索引</button><button class="plain" data-iv="logs">面试复盘（'+book.logs.length+'）</button>'+(book.cursor&&bankMap[book.cursor]&&book.draft[book.cursor]?'<button class="primary" data-iq="'+esc(book.cursor)+'">继续上次作答</button>':'')+'</div>';
   main.innerHTML=tabs+'<div id="ivpanel"></div>';
-  if(bankSub==="question"&&bankMap[current])showQuestion();else if(bankSub==="logs")showLogs();else if(bankSub==="sources")showBankSources();else showBankList();
+  if(bankSub==="question"&&bankMap[current])showQuestion();else if(bankSub==="sources")showBankSources();else showBankList();
 }
 function trackBar(){return '<div class="bankTracks">'+trackOrder.map(t=>'<button class="trackBtn '+(bankTrack===t?"on":"")+'" data-it="'+t+'" aria-pressed="'+(bankTrack===t)+'">'+tracks[t]+' <small>'+bankByTrack[t].length+' 题</small></button>').join("")+'</div>'}
 function filterQuestions(){return bankByTrack[bankTrack].filter(q=>(!bankTopic||q.topic===bankTopic)&&(!bankTerm||(q.topic+" "+(q.skill||"")+" "+q.prompt+" "+q.source[0]).toLowerCase().includes(bankTerm.toLowerCase()))&&(!bankState||(bankState==="new"?!lastRun(q.id):bankState==="doing"?book.draft[q.id]?.answer.trim():lastRun(q.id)?.ticks.filter(Boolean).length<3)))}
@@ -2586,7 +2692,7 @@ if(d.stage===0){inner='<label class="label" for="ia">你的回答</label><textar
 if(d.stage===1){inner='<details><summary>查看我的主答</summary><p class="long">'+esc(d.answer)+'</p></details><div class="feedback"><strong>面试官追问</strong><p>'+esc(probeOf(q,d))+'</p></div><label class="label" for="ifollow">补充回答</label><textarea id="ifollow" rows="5">'+esc(d.follow)+'</textarea><div class="row"><button class="plain" data-istage="0">修改主答</button><button class="primary" data-istage="2">提交追答，打开复盘</button></div>'}
 if(d.stage===2){inner='<details open><summary>我刚才的两轮作答</summary><p class="long">'+esc(d.answer)+'</p><p class="muted">'+esc(probeOf(q,d))+'</p><p class="long">'+esc(d.follow)+'</p></details><h3 class="label">逐项自评</h3><p class="muted">对照自己的原话，勾选已经说清的要点。未勾选项会进入本题复盘。</p>'+q.rubric.map((s,i)=>'<label class="opt"><input type="checkbox" data-tick="'+i+'" '+(d.ticks[i]?"checked":"")+'>'+esc(s)+'</label>').join("")+'<label class="label" for="inote">下次会怎样改答</label><textarea id="inote" rows="2" placeholder="选一个没有说清的地方，写出你会补的那句话。">'+esc(d.note)+'</textarea><div class="row"><button class="plain" data-istage="1">回看追问</button><button class="primary" data-ifinish>保存本题复盘</button><button class="plain" data-copy>复制给 AI 面试官深挖</button></div>'}
 document.getElementById("ivpanel").innerHTML='<article class="paper"><div class="cover"><div class="kicker">'+tracks[q.track]+'　/　'+esc(q.topic)+(q.skill?"　/　"+esc(q.skill):"")+'</div><h2>'+["回答情景题","应对追加条件","核对与复盘"][d.stage]+'</h2><p>'+esc(q.prompt)+'</p></div><div class="body">'+inner+sourceBlock(q)+'<div class="row"><button class="plain" data-topic-return>回到本主题</button>'+(location.protocol==="https:"?'<button class="linkbtn" data-share-question>复制本题链接</button>':'')+'</div></div></article>'}
-function showLogs(){const rows=book.logs.slice().reverse();document.getElementById("ivpanel").innerHTML='<div class="entries">'+(rows.length?rows.map(r=>{const q=bankMap[r.id];if(!q)return "";return '<article class="entry"><div class="kicker">'+tracks[q.track]+' · '+esc(q.topic)+' · '+esc(new Date(r.time).toLocaleDateString("zh-CN"))+'</div><p class="prompt">'+esc(q.prompt)+'</p><p>自评覆盖 '+r.ticks.filter(Boolean).length+' / '+q.rubric.length+' 项</p><details><summary>展开原答、追问与待改进点</summary><p class="long"><strong>主答</strong>　'+esc(r.answer)+'</p><p><strong>追问</strong>　'+esc(r.probe)+'</p><p class="long"><strong>追答</strong>　'+esc(r.follow)+'</p><div class="feedback">'+q.rubric.map((v,i)=>'<p>'+ (r.ticks[i]?"已覆盖":"待巩固")+' · '+esc(v)+'</p>').join("")+'</div><p class="long">下次行动：'+esc(r.note||"未填写")+'</p></details><button class="plain" data-iq="'+q.id+'">再练本题</button></article>'}).join(""):'<div class="empty">完成两轮回答并保存自评后，这里可以对照每次作答。</div>')+'</div>'}
+function interviewLogMarkup(){const rows=book.logs.slice().reverse();return '<div class="entries">'+(rows.length?rows.map(r=>{const q=bankMap[r.id];if(!q)return "";return '<article class="entry"><div class="kicker">'+tracks[q.track]+' · '+esc(q.topic)+' · '+esc(new Date(r.time).toLocaleDateString("zh-CN"))+'</div><p class="prompt">'+esc(q.prompt)+'</p><p>自评覆盖 '+r.ticks.filter(Boolean).length+' / '+q.rubric.length+' 项</p><details><summary>展开原答、追问与待改进点</summary><p class="long"><strong>主答</strong>　'+esc(r.answer)+'</p><p><strong>追问</strong>　'+esc(r.probe)+'</p><p class="long"><strong>追答</strong>　'+esc(r.follow)+'</p><div class="feedback">'+q.rubric.map((v,i)=>'<p>'+ (r.ticks[i]?"已覆盖":"待巩固")+' · '+esc(v)+'</p>').join("")+'</div><p class="long">下次行动：'+esc(r.note||"未填写")+'</p></details>'+routeLink("question/"+q.id,"再练本题","buttonLink")+'</article>'}).join(""):'<div class="empty">完成两轮回答并保存自评后，这里可以对照每次作答。</div>')+'</div>'}
 function showBankSources(){const rows=bankByTrack[bankTrack], map=new Map;rows.forEach(q=>{const url=q.source[1];const entry=map.get(url)||{s:q.source,topics:new Set(),n:0};entry.n++;entry.topics.add(q.topic);map.set(url,entry)});document.getElementById("ivpanel").innerHTML=trackBar()+'<p class="muted">'+map.size+' 个选题来源 · '+rows.length+' 道改编题。同一来源可支持多道练习。</p><div class="library">'+[...map.values()].map(({s,n,topics})=>'<article class="source"><span class="tag">'+esc(s[2])+'</span><a href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a><p>'+esc(s[3])+'</p><small>'+esc([...topics].join("、"))+' · '+n+' 道</small><div><button class="linkbtn" data-source-practice="'+esc(s[0])+'">练相关题</button></div></article>').join("")+'</div><section class="card"><h3>模拟面试方法来源</h3><p>网页参考逐题问答、依据追问和延迟反馈的设计。网页内可离线练习，选题、追问和逐题核对由本机规则完成。需要开放式追问时，可以复制本题及作答给你使用的 AI 助手。</p><div class="resourceLinks"><a target="_blank" rel="noopener noreferrer" href="https://github.com/reactive-resume/skills/blob/main/skills/mock-interview/SKILL.md">Reactive Resume · Mock Interview</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/georgesmomo/mock-interview">georgesmomo · Mock Interview（MIT）</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/CHfaithwy/cs-tech-interviewer-skill">中文 CS 模拟面试 Skill</a></div></section>'}
 function toAI(){const q=bankMap[current],d=draft(current);return ["请充当我的中文模拟面试官，一次只问一题并等待我的回答。面经来源是选题依据，本题是教学改编。请引用我的原话检验证据，重点追问我没说清的业务判断，最后按以下维度逐项给反馈。","岗位方向："+tracks[q.track],"背景与问题："+q.prompt,"来源："+q.source[0]+" "+q.source[1],"我回答："+d.answer,"第一次追问："+probeOf(q,d),"我补充："+d.follow,"复盘要点："+q.rubric.join("；")].join("\n")}
 document.addEventListener("input",e=>{const el=e.target;if(page!=="interview")return;if(el.id==="iqTerm"){bankTerm=el.value;batch=0;listItems();return}if(!bankMap[current])return;const d=draft(current);const field={ia:"answer",ifollow:"follow",inote:"note"}[el.id];if(field)d[field]=el.value;else if(el.dataset.tick!==undefined)d.ticks[+el.dataset.tick]=el.checked;else return;saveBook()});
@@ -2619,7 +2725,7 @@ function dashboard(){
   const count=[...courseNodes.values()].length;
   const resume=saved.lastCoursePath || (saved.lastVisit && ids.includes(saved.last)?"lesson/"+saved.last:"");
   courseHeader("学习进度总览","查看五个方向读到了哪一步，还有哪些案例可以练。");
-  main.innerHTML='<div id="progressOverview">'+progressPanel()+'</div><div class="sectionLine"><h2 id="graphHeading" tabindex="-1">课程知识图谱</h2></div><div class="atlasMeta"><span>'+trackOrder.length+' 个方向</span><i></i><span>'+courseTrees.reduce((sum,x)=>sum+x.length,0)+' 章</span><i></i><span>'+count+' 个知识点</span>'+(resume?routeLink(resume,"继续上次学习 →","resumeLink"):'')+'</div><div id="homeGraph"></div><div class="sectionLine"><h2>业务实训</h2><span>'+workshops.length+' 项完整任务</span></div><div class="homeTracks">'+trackOrder.map(t=>'<article class="card homeTrack"><h3>'+routeLink("course/"+t,tracks[t])+'</h3><div class="homeProjectLinks">'+workshops.filter(p=>p.track===t).map(p=>routeLink("project/"+p.key,p.title)).join("")+'</div></article>').join("")+'</div>';
+  main.innerHTML=firstSteps()+'<div id="progressOverview">'+progressPanel()+'</div><div class="sectionLine"><h2 id="graphHeading" tabindex="-1">课程知识图谱</h2></div><div class="atlasMeta"><span>'+trackOrder.length+' 个方向</span><i></i><span>'+courseTrees.reduce((sum,x)=>sum+x.length,0)+' 章</span><i></i><span>'+count+' 个知识点</span>'+(resume?routeLink(resume,"继续上次学习 →","resumeLink"):'')+'</div><div id="homeGraph"></div><div class="sectionLine"><h2 id="projectHeading" tabindex="-1">业务实训</h2><span>'+workshops.length+' 项完整任务</span></div><div class="homeTracks">'+trackOrder.map(t=>'<article class="card homeTrack"><h3>'+routeLink("course/"+t,tracks[t])+'</h3><div class="homeProjectLinks">'+workshops.filter(p=>p.track===t).map(p=>routeLink("project/"+p.key,p.title)).join("")+'</div></article>').join("")+'</div>';
   mountKnowledgeGraph(document.getElementById("homeGraph"));
 }
 function setRoute(hash){
@@ -2630,14 +2736,20 @@ function practiceLesson(x){
   const pick=practiceTopic[x];
   bankTrack=pick.track; bankTopic=pick.topic; bankTerm=bankState=""; batch=0; bankSub="list"; page="interview";
 }
-function readRoute(){
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+function readRoute(focus=false){
   const path=location.hash.slice(1);
   if(mockRoute(path) || courseRoute(path)){
     // Course routes are resolved against the published curriculum.
-  }else if(path==="social" || path==="manufacturing"){
-    page="lesson"; id=path==="social"?"4-0":"3-0";
+  }else if(path==="social"){
+    page="course";activeTrack=4;
+  }else if(path==="manufacturing"){
+    page="lesson";id="3-0";
   }else if(path.startsWith("lesson/") && ids.includes(path.slice(7))){
     page="lesson"; id=path.slice(7);
+  }else if(path.startsWith("topics/") && Object.hasOwn(bankMap,path.slice(7))){
+    const q=bankMap[path.slice(7)];
+    page="interview";bankTrack=q.track;bankTopic=q.topic;bankTerm=bankState="";batch=0;bankSub="list";
   }else if(path.startsWith("practice/") && practiceTopic[path.slice(9)]){
     practiceLesson(path.slice(9));
   }else if(/^bank\/[0-4]$/.test(path)){
@@ -2646,8 +2758,8 @@ function readRoute(){
     current=path.slice(9); bankTrack=bankMap[current].track; book.cursor=current; bankSub="question"; page="interview";
   }else if(/^sources\/[0-4]$/.test(path)){
     bankTrack=Number(path.slice(8)); bankSub="sources"; page="interview";
-  }else if(path==="interview/logs"){
-    page="interview"; bankSub="logs";
+  }else if(path==="interview/logs" || /^review(?:\/(quiz|single|rounds))?$/.test(path)){
+    page="review";reviewSection=path==="interview/logs"?"single":path.split("/")[1]||"quiz";
   }else{
     page=["interview","resources","review"].includes(path)?path:"learn";
     if(page==="interview")bankSub="hub";
@@ -2655,11 +2767,13 @@ function readRoute(){
   if(["course","concept","project"].includes(page)){saved.lastCoursePath=path;persist()}
   if(page==="lesson"){saved.lastCoursePath="lesson/"+id;saved.last=id; saved.lastVisit=true; persist()}
   render();
+  if(focus)document.getElementById("heading").focus({preventScroll:true});
+  window.scrollTo({top:0,left:0,behavior:"instant"});
 }
 function openRoute(path){
-  setRoute("#"+path); readRoute(); window.scrollTo(0,0);
+  setRoute("#"+path); readRoute(true);
 }
-window.addEventListener("hashchange",readRoute);
+window.addEventListener("hashchange",()=>readRoute(true));
 
 
 const courseNodes = new Map();
@@ -2718,21 +2832,21 @@ function directionView(){
   const t=activeTrack;courseHeader(tracks[t],trackDescriptions[t]);
   main.innerHTML=trail(t,"课程总览")+'<div class="courseColumns"><section class="card syllabus"><h2>课程知识树</h2>'+treeMarkup(t)+'</section><div class="courseRight"><section class="card"><h2>按实际任务学</h2><div class="projectList">'+projectChoices(t)+'</div></section><section class="card"><h2>延伸课程</h2><div class="resourceLinks">'+teachingLinks[t].map(([title,url])=>'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(title)+'</a>').join("")+'</div><p class="muted">部分外部课程需要登录，站内文字讲解和练习可直接使用。</p></section></div></div>';
 }
-function readNode(n){
+function readNode(n,showHeading=true){
   recordNode(n.key,1);
   const paired=workshops.filter(p=>p.steps.some(s=>s.node===n.key));
   const note=methodNotes[n.key];
-  return '<article class="paper teachPaper"><div class="teachHead"><div class="kicker">'+esc(courseTrees[n.track][n.chapter].name)+'</div><h2>'+esc(n.name)+'</h2></div><div class="body"><h3>先理解</h3><p>'+esc(n.concept)+'</p>'+analogyBox(n)+'<h3>现场怎样做</h3><p>'+esc(n.method)+'</p><ol class="procedureList">'+n.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+
+  return '<article class="paper teachPaper">'+(showHeading?'<div class="teachHead"><div class="kicker">'+esc(courseTrees[n.track][n.chapter].name)+'</div><h2>'+esc(n.name)+'</h2></div>':'')+'<div class="body">'+(showHeading?'<h3>先理解</h3><p>'+esc(n.concept)+'</p>':'')+analogyBox(n)+'<h3>现场怎样做</h3><p>'+esc(n.method)+'</p><ol class="procedureList">'+n.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+
     (note?'<div class="sourceNote"><b>对应教材</b><p>'+esc(note[0])+'</p><a href="'+esc(note[2])+'" target="_blank" rel="noopener noreferrer">'+esc(note[1])+'</a></div>':'')+
     '<section class="exampleBox"><h3>示范案例</h3><p>'+esc(n.situation)+'</p><div class="worked"><strong>示范解法</strong><p>'+esc(n.worked)+'</p></div></section>'+transferBox(n)+
     (paired.length?'<div class="relatedWork"><strong>在完整任务中应用</strong>'+paired.map(p=>routeLink("project/"+p.key,p.title)).join("")+'</div>':'')+'</div></article>';
 }
 function nodeView(){
   const n=activeNode,t=n.track,all=trackNodes(t),i=all.findIndex(x=>x.key===n.key),next=all[i+1],prev=all[i-1];
-  courseHeader(n.name,courseTrees[t][n.chapter].aim);
+  courseHeader(n.name,n.concept);
   const lessons=ids.filter(x=>lessonConcept(x)?.key===n.key);
   const count=bankByTrack[t].filter(q=>q.topic===n.topic).length;
-  main.innerHTML=trail(t,courseTrees[t][n.chapter].name)+'<div class="courseColumns readingLayout"><aside class="syllabus card"><h2>本方向知识树</h2>'+treeMarkup(t,n.key,true)+'</aside><div>'+readNode(n)+'<section class="card"><h3>学后练习</h3><div class="row">'+routeLink("topic/"+n.key,"练本主题 · "+count+" 题","solidLink")+lessons.map(x=>routeLink("lesson/"+x,"随堂测试 · "+getLesson(x).title)).join("")+'</div></section><nav class="chapterNav" aria-label="知识点翻页">'+(prev?routeLink("concept/"+prev.key,"← "+prev.name):"")+(next?routeLink("concept/"+next.key,next.name+" →"):"")+'</nav></div></div>';
+  main.innerHTML=trail(t,courseTrees[t][n.chapter].name)+'<div class="courseColumns readingLayout"><aside class="syllabus card"><h2>本方向知识树</h2>'+treeMarkup(t,n.key,true)+'</aside><div>'+readNode(n,false)+'<section class="card"><h3>学后练习</h3><div class="row">'+routeLink("topic/"+n.key,"练本主题 · "+count+" 题","solidLink")+lessons.map(x=>routeLink("lesson/"+x,"随堂测试 · "+getLesson(x).title)).join("")+'</div></section><nav class="chapterNav" aria-label="知识点翻页">'+(prev?routeLink("concept/"+prev.key,"← "+prev.name):"")+(next?routeLink("concept/"+next.key,next.name+" →"):"")+'</nav></div></div>';
 }
 function projectView(){
   const p=activeProject,t=p.track;
@@ -2773,8 +2887,15 @@ function mountKnowledgeGraph(host) {
   if (!host) return;
   if (host._stopCourseMap) host._stopCourseMap();
 
-  const colors = ["#586e82", "#847048", "#85665c", "#426c62", "#736b82"];
+  const colors = [0,1,2,3,4].map(t=>"var(--graph-"+t+")");
   const allNodes = [...courseNodes.values()];
+  const topicIndex=new Map();
+  for(const questions of bankByTrack){
+    for(const q of questions){
+      const key=q.track+"/"+q.topic;
+      if(!topicIndex.has(key))topicIndex.set(key,q);
+    }
+  }
   let track = null, chapter = null, drawnWidth = 0;
   const mapId = "coursegraph-" + (mountKnowledgeGraph.serial = (mountKnowledgeGraph.serial || 0) + 1);
   const encode = esc;
@@ -2783,7 +2904,7 @@ function mountKnowledgeGraph(host) {
 
   host.innerHTML = '<section class="kg" aria-label="互动课程知识图谱">'+
     '<div class="kgToolbar"><nav class="kgPath" aria-label="图谱路径"></nav>'+
-    '<label class="kgSearch"><span aria-hidden="true">⌕</span><input type="search" aria-label="搜索知识点、章节或方向" placeholder="搜索知识点、章节或方向" autocomplete="off"></label></div>'+
+    '<label class="kgSearch"><span aria-hidden="true">⌕</span><input type="search" aria-label="搜索知识点、实训和面试主题" placeholder="搜索知识点、实训和面试主题" autocomplete="off"></label></div>'+
     '<div class="kgMatches" hidden></div><div class="kgStage"></div>'+
     '<div class="kgFoot"><span class="kgHint" role="status"></span><button type="button" data-kg-directory aria-expanded="false" aria-controls="'+mapId+'-directory">文字目录</button></div>'+
     '<div class="kgDirectory" id="'+mapId+'-directory" hidden></div></section>';
@@ -2857,7 +2978,7 @@ function mountKnowledgeGraph(host) {
         const dye=overview?color(val):color(track), display=overview?tracks[val]:courseTrees[track][val].name;
         parts.links.push(edge(tx,ty,x,y,dye));
         cluster(x,y,overview?val:track,Math.min(small?32:55,w*.093),overview?null:courseTrees[track][val].nodes,!overview);
-        addNode(x,y,display,dye,overview?8:7,{click:overview?'t'+val:'c'+track+'-'+val},{wrap:narrow?7:small?9:16,size:small?12:15});
+        addNode(x,y,display,dye,overview?8:7,{click:overview?'t'+val:'c'+track+'-'+val},{wrap:narrow?10:small?11:16,size:small?12:15});
       });
       addNode(tx,ty,overview?"课程知识":tracks[track],overview?"var(--heading)":color(track),overview?13:11,overview?{}:{click:"root"},{wrap:small?6:15,size:small?13:17});
       hint.textContent=overview?'点一个方向展开章节，也可以搜索知识点。':'点一个章节查看它连接的知识点。';
@@ -2888,25 +3009,49 @@ function mountKnowledgeGraph(host) {
   function showMatches(){
     const query=search.value.trim().toLocaleLowerCase();
     if(!query){matches.hidden=true;matches.innerHTML="";return}
-    const terms=query.split(/\s+/).filter(Boolean);
-    const hit=allNodes.filter(n=>{const detail=(n.name+" "+n.topic+" "+tracks[n.track]+" "+courseTrees[n.track][n.chapter].name).toLocaleLowerCase();return terms.every(term=>detail.includes(term))});
+    const terms=query.split(/\s+/);
+    const includes=text=>terms.every(term=>text.toLocaleLowerCase().includes(term));
+    const groups=[
+      ["知识点",allNodes.filter(n=>includes([n.name,n.topic,tracks[n.track],courseTrees[n.track][n.chapter].name].join(" "))).map(n=>[n.name,"concept/"+n.key,tracks[n.track]])],
+      ["业务实训",workshops.filter(p=>includes([p.title,p.brief,p.output,tracks[p.track]].join(" "))).map(p=>[p.title,"project/"+p.key,tracks[p.track]])],
+      ["面试主题",[...topicIndex.values()].filter(n=>includes(n.topic+" "+tracks[n.track])).map(n=>[n.topic,"topics/"+n.id,tracks[n.track]])]
+    ];
+    const total=groups.reduce((sum,[,rows])=>sum+rows.length,0);
     matches.hidden=false;
-    matches.innerHTML='<div role="status" class="kgFound">'+(hit.length?hit.length+' 个相关知识点':'没有找到这个知识点，可试试“交期”“退款”或“沟通”。')+'</div>'+
-      hit.map(n=>'<a href="'+leafHref(n.key)+'">'+encode(n.name)+'<small>'+encode(tracks[n.track]+' / '+courseTrees[n.track][n.chapter].name)+'</small></a>').join("");
+    matches.innerHTML='<div role="status" class="kgFound">'+(total?total+' 个结果':'没有匹配项，可以试试“埋点”“交期”或“沟通”。')+'</div>'+
+      groups.filter(([,rows])=>rows.length).map(([label,rows])=>'<section class="kgResultGroup"><h3>'+label+'</h3>'+rows.map(([name,path,track])=>'<a class="routeLink" href="#'+encode(path)+'">'+encode(name)+'<small>'+encode(track)+'</small></a>').join("")+'</section>').join("");
   }
-  function toggleDirectory(button){
-    directory.hidden=!directory.hidden;button.setAttribute("aria-expanded",String(!directory.hidden));
-    if(!directory.hidden&&!directory.childElementCount){
-      directory.innerHTML=trackOrder.map(t=>'<details><summary>'+encode(tracks[t])+'</summary>'+courseTrees[t].map(ch=>'<h3>'+encode(ch.name)+'</h3><ul>'+ch.nodes.map(n=>'<li><a href="'+leafHref(n.key)+'">'+encode(n.name)+'</a></li>').join("")+'</ul>').join("")+'</details>').join("");
+  const modeButton=host.querySelector("[data-kg-directory]");
+  const mobile=matchMedia("(max-width:620px)");
+  let isDirectory=false,frame=0;
+  function showDirectory(next){
+    isDirectory=next;
+    directory.hidden=!next;stage.hidden=next;path.hidden=next;
+    modeButton.textContent=next?"切换到图谱":"切换到目录";
+    modeButton.setAttribute("aria-expanded",String(next));
+    if(next&&!directory.childElementCount){
+      directory.innerHTML='<div class="kgDirections">'+trackOrder.map(t=>routeLink("course/"+t,tracks[t],"buttonLink")).join("")+'</div>'+
+        trackOrder.map(t=>'<details><summary>'+encode(tracks[t])+'</summary>'+courseTrees[t].map(ch=>'<h3>'+encode(ch.name)+'</h3><ul>'+ch.nodes.map(n=>'<li>'+routeLink("concept/"+n.key,n.name)+'</li>').join("")+'</ul>').join("")+'</details>').join("");
     }
+    if(!next)scheduleGraph();
+    if(next)hint.textContent="选择方向进入课程总览，或展开目录查看知识点。";
+  }
+  const syncMode=()=>showDirectory(mobile.matches);
+  function scheduleGraph(){
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      if(!host.isConnected||isDirectory)return;
+      const width=Math.round(stage.getBoundingClientRect().width);
+      if(width>0)render(width);
+    });
   }
   const clicked=e=>{
     const button=e.target.closest("[data-kg-go],[data-kg-directory],a[href]");
     if(!button||!host.contains(button))return;
     if(button.dataset.kgGo){go(button.dataset.kgGo,e.detail===0);return}
-    if(button.hasAttribute("data-kg-directory")){toggleDirectory(button);return}
+    if(button.hasAttribute("data-kg-directory")){showDirectory(!isDirectory);return}
     if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
-      const href=button.getAttribute("href");if(href.startsWith("#concept/")){e.preventDefault();openRoute(href.slice(1))}
+      const href=button.getAttribute("href");if(href.startsWith("#concept/")&&!button.classList.contains("routeLink")){e.preventDefault();openRoute(href.slice(1))}
     }
   };
   const keyed=e=>{
@@ -2917,14 +3062,23 @@ function mountKnowledgeGraph(host) {
   };
   host.addEventListener("click",clicked);host.addEventListener("keydown",keyed);
   search.addEventListener("input",showMatches);
-  const observer=new ResizeObserver(()=>{
-    if(!host.isConnected){observer.disconnect();return}
-    const w=Math.round(stage.getBoundingClientRect().width);if(w>0&&w!==drawnWidth)render(w);
+  const observer=new ResizeObserver(entries=>{
+    const width=Math.round(entries[0].contentRect.width);
+    if(!isDirectory&&width>0&&width!==drawnWidth)scheduleGraph();
   });
-  host._stopCourseMap=()=>{observer.disconnect();host.removeEventListener("click",clicked);host.removeEventListener("keydown",keyed);search.removeEventListener("input",showMatches)};
-  observer.observe(stage);render(Math.round(stage.getBoundingClientRect().width)||760);
+  host._stopCourseMap=()=>{
+    observer.disconnect();cancelAnimationFrame(frame);
+    mobile.removeEventListener("change",syncMode);
+    host.removeEventListener("click",clicked);host.removeEventListener("keydown",keyed);search.removeEventListener("input",showMatches);
+  };
+  observeGraph();
+  function observeGraph(){
+    mobile.addEventListener("change",syncMode);
+    observer.observe(stage);
+    syncMode();
+    if(!isDirectory)render(Math.round(stage.getBoundingClientRect().width)||760);
+  }
 }
-
 
 const chapterAnalogies=[
  [
@@ -2991,196 +3145,6 @@ document.addEventListener("click",e=>{
  entry.checked=true;recordNode(key,2);persist();box.querySelector(".tryResult").innerHTML=transferSolution(courseNodes.get(key));
 });
 
-// Offline practice scoring. Only the question, its follow-up and its three published criteria are inputs.
-const gradeInterviewAnswer = (() => {
-  const weights = [40, 30, 30];
-  const aliases = [
-    "核对 核验 查验 检查 比对 对照 核查 核实 校核 校验 确认无误 对一遍 对一下",
-    "区分 分开 分清 分别处理 单独列出 单列 拆开 拆分 分栏",
-    "负责人 对接人 接收人 经办人 责任人 跟进人 谁来负责 谁负责 谁跟进 由谁",
-    "使用者 实际使用人 使用方 一线使用人 使用人 终端用户 谁用",
-    "验收人 验收者 验收方 谁验收 谁签收", "付款方 付款人 谁付钱 谁付款 付费方",
-    "复述 换句话说 重述 我的理解是 我理解您 我理解你 我听到的是",
-    "时间点 时限 反馈点 回报点 更新时间 回报时间 回告时间 下次更新时间 下一次更新时间 下次反馈时间 下次反馈时点 截止时间 最晚时间 截止点",
-    "记录 留痕 登记 记下 写入台账", "反馈 回告 回复 回电 答复 更新进展 回报",
-    "证据 凭证 依据 材料支持 原始记录 佐证", "原始数据 底表 源数据 明细数据 原始日志",
-    "脱敏 匿名化 去标识化 隐去姓名 隐去身份 隐去个人信息 打码",
-    "权限 授权 操作资格", "审批 审核 批准 批复", "备用方案 备选方案 备选 预案 替代方案 替代路径 兜底方案 备用选择",
-    "限制 约束 受限", "样本 样例 样例数据 样表", "交期 交付日期 交付时间 交货时间 交货日期 交货期",
-    "分批 拆批 分次交货 分两批", "齐套 配套 可配套", "安全库存 保险库存 缓冲库存 安全量",
-    "可用库存 可领用库存 能用的库存 可用量 可领用量 能用的数量",
-    "高估 多预测 预测偏高 预测过高", "低估 少预测 预测偏低 预测过低",
-    "绝对误差 误差的绝对值 偏差绝对值 取绝对值", "sku 品项 单品 货号 型号",
-    "需求 意向需求", "缺货 断货 售罄 无货", "对账 对流水 勾稽",
-    "分母 总人数 应到人数", "去重 剔除重复 排除重复 算一次 只算一次",
-    "用户 使用用户 客户群体", "净收入 净营收 净收益", "对照组 控制组 未干预组",
-    "观察窗 观察窗口 观察期", "分层 分群 分人群 按人群", "构成 结构 占比结构",
-    "基线 基准线 基准", "增量 新增 净增", "反例 反向证据 反证",
-    "拿到 获取 索取 调取 调阅", "复核 复查 复检 回验", "复测 再测 重新测试",
-    "脱稿 即兴", "试点 小范围试行 小范围试用 小规模尝试",
-    "错因 失分原因 出错原因", "限时 计时 限定时间", "整卷 整套试卷 一套卷 全卷",
-    "确认要求 验收条件 通过条件 验收标准 通过标准", "角色 身份 职责分工",
-    "异议 质疑 不同意见", "拒绝 婉拒 谢绝", "承认 承担 认领",
-    "负反馈 投诉举报 负面反馈", "回访 再次访问 回来访问", "追溯 可追踪 可追查 可回溯",
-    "整体 合计 总计 加总", "分配 分派", "风险 隐患", "时间线 时间顺序 发生顺序"
-  ];
-  const forms = new Map();
-  for (const row of aliases) {
-    const [term, ...variants] = row.split(" ");
-    for (const v of variants) forms.set(v, term);
-  }
-  const escapeRE = value => value.replace(/[.*+?^$\\{}()|[\]]/g, "\\$&");
-  const variantRE = new RegExp([...forms.keys()].sort((a,b)=>b.length-a.length).map(escapeRE).join("|"), "g");
-  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh", {granularity:"word"}) : null;
-  const stops = new Set("本题 本案 结合 具体 问题 做法 进行 做出 提出 制定 说明 给出 写出 明确 强调 应该 需要 还要 同时 以及 我们 大家 对方 方式 怎么 如何 一次 一个 一条 哪些 相应 合理 能够 相关 或者 尽量 可能 必要 完成 下次 分别 根据 判断 是否 原因 要求 结果 事项 当前 时间 实际 有效 可以 比较 核对 处理 情况 使用 分析 采用 适当 及时 然后 首先 最后".split(" "));
-  const genericOnly=/^(?:(?:我会|我们|首先|然后|其次|最后|及时|主动|持续|积极|充分|提高|加强|做好|保持|优化|需要|全面|落实|关注|解决|进行|认真|分析|协作|沟通|效率|流程|管理|问题|任务|复盘|对齐|闭环|跟进|核对|数据|反馈|做好准备|明确目标|多个方面|不清楚|不知道|不会|无|和|与|再|并|的|了|会|要|先|后|应该|领导|汇报|给|向|具体情况具体分析|随机应变))+$/;
-  const genericPrinciple=/结合本案的人物和事实.*(直接使用的话|具体行动)/;
-  const action=/核对|区分|复核|安排|可以|计算|除以|扣除|减去|取出|汇总|核算|拆|查|追|标|把|将|按|交|核|写|发|看|算|留|补|选|访|验|填|取|提|约|问|确认|收集|比较|记录|判断|确定|同步|拒绝|请|联系|登记|采用|复述|解释|识别|转办|限定|统计|比起|由于|因为|低于|高于|等于|归档|执行/;
-  const negative=/不应|不能|不可|不用|不必|无需|避免|禁止|不直接|不得|不能只|不以|不把|不将|不使用|不采用|不要|不建议/;
-  const refusal=/(?:并不|绝不|拒绝|不用|无需|不必|不想|不会|不需要|不要|不能|不应|不)(?:再|去|做|来|先|另外|直接)?(?:核对|确认|审批|核算|分析|区分|复核|比较|查看|追踪|查询|抽样|记录|采集|收集|检查|通知|告知|复述|计算|考虑|隔离|上报|同步|提供|保留|按|脱敏|验证)/;
-  const patternCache = new Map();
-
-  function plain(text) {
-    return String(text ?? "").normalize("NFKC").toLowerCase().replace(/−/g,"-").trim();
-  }
-  function canon(text) {
-    return plain(text).replace(variantRE, word=>forms.get(word));
-  }
-  function compact(text) {
-    return text.replace(/[^\p{L}\p{N}]/gu,"");
-  }
-  function features(label) {
-    if (patternCache.has(label)) return patternCache.get(label);
-    const target=canon(label);
-    const list=segmenter ? [...segmenter.segment(target)].filter(x=>x.isWordLike).map(x=>x.segment)
-      : [...target.matchAll(/[a-z]{2,}|(?=([\u3400-\u9fff]{2}))/g)].map(x=>x[1]||x[0]);
-    const tokens=[...new Set(list.filter(x=>x.length>=2 && !stops.has(x) && !/\d/.test(x)))];
-    const compiled={target, tokens, quantities:quantities(label)};
-    patternCache.set(label,compiled);
-    return compiled;
-  }
-  // Normalize unit scales (e.g. 20万元 and 200000元), while keeping percent and percentage points distinct.
-  function quantities(raw) {
-    const chineseDigit = {零:0,〇:0,一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
-    function hanNumber(piece){
-      if(!/[十百千万]/.test(piece)) return Number([...piece].map(c=>chineseDigit[c]).join(""));
-      let value=0,section=0,digit=0;
-      for (const c of piece) {
-        if(c in chineseDigit){digit=chineseDigit[c];continue}
-        if(c==="万"){value+=(section+digit||1)*10000;section=0}
-        else section+=(digit||1)*({十:10,百:100,千:1000}[c]);
-        digit=0;
-      }
-      return value+section+digit;
-    }
-    let text=plain(raw).replace(/(\d),(?=\d{3}(?:\D|$))/g,"$1")
-      .replace(/百分之([零〇一二两三四五六七八九十百]+|\d+(?:\.\d+)?)/g,(_,n)=>(/\d/.test(n)?n:hanNumber(n))+"%")
-      .replace(/[零〇一二两三四五六七八九十百千万]+(?=(?:个)?百分点|[%元台件套人小时天分钟])/g,n=>String(hanNumber(n)));
-    const result=[];
-    for(const hit of text.matchAll(/([+-]?\s*\d+(?:\.\d+)?)\s*(亿|万|千)?\s*(个百分点|百分点|%|元|块钱|分钟|小时|秒|天|件|台|套|人|单|个)?/g)){
-      let value=Number(hit[1].replace(/\s/g,"")) * ({亿:1e8,万:1e4,千:1e3}[hit[2]]||1);
-      let unit=hit[3]||"";
-      if(["块钱","元"].includes(unit))unit="元";
-      if(unit==="个百分点")unit="百分点";
-      if(["分钟","小时","秒","天"].includes(unit)){
-        value*=({分钟:60,小时:3600,秒:1,天:86400}[unit]);unit="秒";
-      }
-      const before=text.slice(Math.max(0,hit.index-5),hit.index);
-      if(value>0 && /(?:负|减少|下降|下跌|回落|下滑|降低)(?:了|约)?$/.test(before))value=-value;
-      result.push({value,unit});
-    }
-    return result;
-  }
-  function sameQuantity(want,got){
-    const unitsMatch=!want.unit || !got.unit || want.unit===got.unit;
-    return unitsMatch && Math.abs(want.value-got.value)<1e-7;
-  }
-  function explicitEvidence(label,text){
-    // These rubric forms ask for observable behavior rather than for the words “负责人/时间/话术”.
-    const role=/(?:我来|由我|我负责|请.{1,8}(?:负责|核对|确认|接手)|财务|运营|班长|采购|工程师|技术员|项目经理|主管|负责人)/.test(text);
-    const when=/今天|明早|明天|本周|下周|周[一二三四五六日]|[零一二两三四五六七八九十\d]+(?:点|时|天内|小时内|分钟内)|\d{1,2}[:：]\d{2}|截止前|会后/.test(text);
-    const delivery=/清单|工单|邮件|报表|签收|报告|回电|回访|回告|回复|结果|差额|进展|复核|反馈|核对/.test(text);
-    if(/明确哪条记录待核/.test(label) && /核对|核查|核实|对一下|比对/.test(text) && /原始订单|原始记录|订单明细|财务流水|交接单/.test(text))return true;
-    if(/谁在什么时间回报什么|责任人.{0,4}(?:确认时限|截止时间)|负责人.{0,4}(?:时点|期限)/.test(label) && role && when && delivery) return true;
-    if(/能兑现的反馈点|下一次更新时间|下次回报时间/.test(label) && when && delivery)return true;
-    return false;
-  }
-  function contentUnits(answer,q){
-    const promptParts=[q.prompt||"",q.probe||""].flatMap(x=>plain(x).split(/[。！？!?；;\n]+/)).map(compact).filter(Boolean);
-    const original=String(answer??"").slice(0,16000);
-    const raw=original.split(/[。！？!?；;\n]+/).map(s=>s.trim()).filter(Boolean);
-    const units=[];
-    for(const segment of raw){
-      const pieces=segment.split(/[,，]/).map(s=>s.trim()).filter(s=>{
-        const key=compact(plain(s));
-        return key && !promptParts.some(p=>p.includes(key)) && !genericOnly.test(key);
-      });
-      if(!pieces.length)continue;
-      const quote=pieces.join("，");
-      const normalized=canon(quote);
-      units.push({quote,text:normalized,parts:pieces.map(canon),numbers:quantities(quote)});
-    }
-    return units;
-  }
-  function transferableAction(q,units,max){
-    const topic=features(q.scene||q.prompt||q.topic||"").tokens;
-    const evidence=units.find(u=>topic.some(t=>u.text.includes(t)) &&
-        /我来|我会|我先|我负责|请|麻烦|方便|给您|向您|向你|我想|能否|谢谢|[今明]天|点前/.test(u.quote) &&
-        compact(u.quote).length>=12 && action.test(u.text));
-    return {earned:evidence?max:0,evidence:evidence?.quote||""};
-  }
-  function assess(q,label,units,max){
-    if(genericPrinciple.test(label))return transferableAction(q,units,max);
-    const {target,tokens,quantities:want}=features(label);
-    const candidates=[];
-    for(const u of units){
-      const valid=u.parts.filter(part=>negative.test(target) ? !refusal.test(part)||negative.test(part) : !refusal.test(part));
-      if(!valid.length)continue;
-      const line=valid.join("，");
-      if(negative.test(target) && !negative.test(line) && !/仅|只用|只取|改用|以.{1,8}为准|先.{1,12}再/.test(line))continue;
-      const matched=tokens.filter(t=>line.includes(t));
-      const lineNumbers=valid.length===u.parts.length?u.numbers:quantities(line);
-      const numbers=want.filter(n=>lineNumbers.some(actual=>sameQuantity(n,actual)));
-      if(!matched.length && !numbers.length && !explicitEvidence(label,line))continue;
-      // Explain numeric claims using the same sentence as their business context.
-      if(want.length && lineNumbers.length && !numbers.length)continue;
-      let ratio=matched.length/Math.max(tokens.length,1);
-      if(want.length){
-        const right=numbers.length/want.length;
-        ratio=right===0 ? Math.min(0.22,ratio) : .7*right+.3*ratio;
-        if(!right || right<1)ratio=Math.min(.57,ratio);
-        if(!matched.length && !line.replace(/[\d\s%元万亿千台件套个，、.+\-=÷×/]/g,""))ratio=Math.min(.48,ratio);
-      }
-      if(compact(line).includes(compact(target)) || explicitEvidence(label,line))ratio=1;
-      if(ratio>0)candidates.push({u,ratio,matched,numbers,action:action.test(line)});
-    }
-    if(!candidates.length)return {earned:0,evidence:""};
-    candidates.sort((a,b)=>b.ratio-a.ratio);
-    const best=candidates[0],used=[best];
-    let coverage=best.ratio;
-    // A criterion may have several independently expressed requirements in adjacent sentences.
-    if(candidates.length>1 && !want.length && coverage<.85 && tokens.length>=3){
-      const second=candidates.slice(1).filter(x=>x.matched.some(t=>!best.matched.includes(t)) && x.action)
-        .sort((a,b)=>b.matched.filter(t=>!best.matched.includes(t)).length-a.matched.filter(t=>!best.matched.includes(t)).length)[0];
-      if(second){
-        const union=new Set([...best.matched,...second.matched]).size/tokens.length;
-        if(union>coverage){coverage=union;used.push(second)}
-      }
-    }
-    const band=coverage>=.78?1:coverage>=.58?.75:coverage>=.36?.5:coverage>=.19?.25:0;
-    const quote=used.map(s=>s.u.quote.slice(0,150)).join("；");
-    return {earned:Math.round(max*band),evidence:band?quote:""};
-  }
-  return function gradeInterviewAnswer(q,answer){
-    const units=contentUnits(answer,q);
-    const points=q.rubric.map((label,i)=>{
-      const max=weights[i];
-      return {label,max,...assess(q,label,units,max)};
-    });
-    return {score:points.reduce((total,p)=>total+p.earned,0),points};
-  };
-})();
-
 const mockPrefix="study-room-random-rounds-v1/";
 const mockMemory=new Map();
 const pendingStorage=new Set();
@@ -3209,19 +3173,23 @@ function pickRound(t){
  return result;
 }
 function liveSet(db){return db.sets.findLast(s=>s.answers.length<3)}
-function setMean(s){return s.answers.reduce((sum,a)=>sum+a.score,0)/s.answers.length}
-function failedSet(s){return s.answers.length===3 && s.answers.reduce((sum,a)=>sum+a.score,0)<180}
-function meanLabel(set){return Number(setMean(set).toFixed(1)).toString()}
+function failedSet(s){return s.answers.length===3 && s.answers.every(a=>Number.isFinite(a.score)) && s.answers.reduce((sum,a)=>sum+a.score,0)<180}
 function wrongIndex(db){
  const records=new Map();
  for(const s of db.sets){
    const failed=failedSet(s);
    s.answers.forEach(a=>{
-     if(!failed && a.score>=60)return;
+     if(!failed && !(Number.isFinite(a.score)&&a.score<60))return;
      let record=records.get(a.qid);if(!record){record={id:a.qid,sets:[]};records.set(a.qid,record)}
      record.last=a;record.time=a.time;
      record.sets.push({id:s.id,single:a.score<60,whole:failed});
    });
+ }
+ for(const [qid,selection] of Object.entries(db.selections||{})){
+   if(!selection.keep){records.delete(qid);continue}
+   const set=db.sets.find(s=>s.id===selection.set);
+   const answer=selection.set==="retry"?db.retries[qid]?.at(-1):set?.answers.find(a=>a.qid===qid);
+   if(answer)records.set(qid,{id:qid,last:answer,time:answer.time,sets:[{id:selection.set,manual:true}]});
  }
  return records;
 }
@@ -3236,27 +3204,38 @@ function mButton(label,attr,value,primary=false){
 }
 function mockIntro(t,db){
  const active=liveSet(db);
- return '<div class="mockIntro"><div><h2>'+esc(tracks[t])+'</h2><p>每场随机抽取三个不同主题，按顺序作答。每题满分 100，三题等权。</p></div><div class="row">'+mButton(active?"随机面试回答 · 继续第 "+(active.answers.length+1)+" 题":"随机面试回答","data-mock-start",t,true)+routeLink("wrong/"+t,"错题集（"+wrongIndex(db).size+"）","buttonLink")+'</div></div>';
+ return '<div class="mockIntro"><div><h2>'+esc(tracks[t])+'</h2><p>每场随机抽取三个不同主题，按顺序作答。完成后对照本题要点自评，可手动收录错题。</p></div><div class="row">'+mButton(active?"随机面试回答 · 继续第 "+(active.answers.length+1)+" 题":"随机面试回答","data-mock-start",t,true)+routeLink("wrong/"+t,"错题集（"+wrongIndex(db).size+"）","buttonLink")+'</div></div>';
 }
 function listSets(t,sets){
- return sets.length?'<div class="pastSets">'+sets.slice().reverse().map(s=>routeLink("result/"+t+"/"+s.id,new Date(s.completed).toLocaleString("zh-CN",{hour12:false})+"　·　平均 "+meanLabel(s)+" 分")).join("")+'</div>':'<p class="muted">完成一次三题面试后，这里可以回看逐项评分。</p>';
+ return sets.length?'<div class="pastSets">'+sets.slice().reverse().map(s=>routeLink("result/"+t+"/"+s.id,new Date(s.completed).toLocaleString("zh-CN",{hour12:false})+"　·　"+coverageLabel(s))).join("")+'</div>':'<p class="muted">完成一次三题面试后，这里可以回看参考要点与自评。</p>';
 }
 function mockHub(){
  const t=bankTrack,db=readRounds(t);
  courseHeader("情景模拟面试","选择岗位方向，即可开始一场三题面试。");
- main.innerHTML=trackBar()+mockIntro(t,db)+'<section class="card"><h3>本板块面试记录</h3>'+listSets(t,db.sets.filter(s=>s.answers.length===3))+'</section><div class="footLinks">'+routeLink("sources/"+t,"面经与资料索引")+routeLink("interview/logs","过往单题练习复盘")+'</div>';
+ main.innerHTML=trackBar()+mockIntro(t,db)+'<section class="card"><h3>本板块面试记录</h3>'+listSets(t,db.sets.filter(s=>s.answers.length===3))+'</section><div class="footLinks">'+routeLink("sources/"+t,"面经与资料索引")+routeLink("review/rounds","复盘中心")+'</div>';
 }
-function gradingExplanation(){return '<details class="gradeExplain"><summary>怎样评分和收录错题</summary><p>三项采分点分别占 40、30、30 分。系统对照本题要点、同义表达和可识别的数值证据分档给分，交卷后可逐项查看命中的原话。本地规则可能漏识别同义答案，分数用于练习复盘。</p><p>单题低于 60 分立即入集。整套三题合计低于 180 分，三题一起收录，并标出单题与整套的不同原因。恰好 60 分达到对应门槛。</p></details>'}
+function coverageLabel(set){
+ const assessed=set.answers.filter(a=>Array.isArray(a.ticks));
+ const hits=assessed.reduce((sum,a)=>sum+a.ticks.filter(Boolean).length,0);
+ const max=set.answers.reduce((sum,a)=>sum+bankMap[a.qid].rubric.length,0);
+ return assessed.length?"自评覆盖 "+hits+" / "+max+" 项":"待自评";
+}
+function gradingExplanation(){return '<details class="gradeExplain"><summary>怎样自评与收录错题</summary><p>用本题参考要点核对自己的行动、证据和后续验证，勾选已经完整说清的要点。认为需要重练时，可手动加入错题集。</p><p>旧版分数和已经收录的错题都能在记录里回看，也可手动移出。</p></details>'}
 function draftKey(t,id,qid){return mockPrefix+"draft/"+t+"/"+id+"/"+qid}
 const mockDraftMemory=new Map();
 function getMockDraft(k){try{return localStorage.getItem(k)||mockDraftMemory.get(k)||""}catch{return mockDraftMemory.get(k)||""}}
 function setMockDraft(k,value){if(value)mockDraftMemory.set(k,value);else mockDraftMemory.delete(k);try{if(value)localStorage.setItem(k,value);else localStorage.removeItem(k)}catch{}}
 function interviewForm(q,k,action){
- return '<article class="paper examPaper"><div class="body"><div class="kicker">'+esc(q.topic)+'</div><h2>情景问题</h2><p class="largePrompt">'+esc(q.prompt)+'</p><h3>请一并回应</h3><p>'+esc(q.probe)+'</p><form class="roundForm" data-round-form="'+esc(action)+'" data-session-key="'+esc(k)+'" data-round-question="'+esc(q.id)+'"><label for="roundReply">你的面试回答</label><textarea id="roundReply" rows="7" required placeholder="写下判断依据、要采取的动作，以及如何核实结果。">'+esc(getMockDraft(k))+'</textarea><div class="row"><button type="submit" class="primary">'+(action==="retry"?"提交重练并查看采分点":action==="final"?"提交第三题并查看整套评分":"提交本题，进入下一题")+'</button></div></form></div></article>';
+ return '<article class="paper examPaper"><div class="body"><div class="kicker">'+esc(q.topic)+'</div><h2>情景问题</h2><p class="largePrompt">'+esc(q.prompt)+'</p><h3>请一并回应</h3><p>'+esc(q.probe)+'</p><form class="roundForm" data-round-form="'+esc(action)+'" data-session-key="'+esc(k)+'" data-round-question="'+esc(q.id)+'"><label for="roundReply">你的面试回答</label><textarea id="roundReply" rows="7" required placeholder="写下判断依据、要采取的动作，以及如何核实结果。">'+esc(getMockDraft(k))+'</textarea><div class="row"><button type="submit" class="primary">'+(action==="retry"?"提交重练并查看采分点":action==="final"?"提交第三题并查看参考拆解":"提交本题，进入下一题")+'</button></div></form></div></article>';
 }
-function scoreCard(a){
- const q=bankMap[a.qid];
- return '<article class="card scoreCard" data-rating="'+(a.score<60?"review":"pass")+'"><div class="scoreLine"><h3>'+esc(q.topic)+'</h3><strong>'+a.score+' <small>/ 100</small></strong></div><p>'+esc(q.prompt)+'</p><p class="muted">补充条件 · '+esc(q.probe)+'</p><details open><summary>回答与采分明细</summary><blockquote class="long">'+esc(a.text)+'</blockquote><ol class="pointRows">'+a.points.map(p=>'<li><div><b>'+esc(p.label)+'</b><small>'+p.earned+' / '+p.max+'</small></div><p>'+ (p.evidence?'识别到「'+esc(p.evidence)+'」':'本次回答中未识别到对应证据。')+'</p></li>').join("")+'</ol></details></article>';
+function scoreCard(a,ref,db,editable=true){
+ const q=bankMap[a.qid],ticks=a.ticks||[],kept=wrongIndex(db).has(q.id);
+ const covered=ticks.filter(Boolean).length;
+ const related=primaryCourseForTopic.get(q.track+"/"+q.topic);
+ const legacy=Number.isFinite(a.score)?'<details class="legacyGrade"><summary>旧版自动评分 '+a.score+' / 100</summary><p>'+ (a.points||[]).map(p=>esc(p.label)+' '+p.earned+' / '+p.max).join(' · ')+'</p></details>':"";
+ return '<article class="card scoreCard" data-review-ref="'+esc(ref)+'" data-review-q="'+q.id+'"><div class="scoreLine"><h3>'+esc(q.topic)+'</h3><span class="coverCount" aria-live="polite">'+(Array.isArray(a.ticks)?'已覆盖 '+covered+' / '+q.rubric.length+' 项':'待自评')+'</span></div><p>'+esc(q.prompt)+'</p><p class="muted">'+esc(q.probe)+'</p><details open><summary>我的回答</summary><blockquote class="long">'+esc(a.text)+'</blockquote></details><h4>参考拆解与自评</h4><p class="muted">只勾选你能在原答里指出依据的要点。</p><ol class="pointRows">'+q.rubric.map((point,i)=>'<li>'+(editable?'<label><input type="checkbox" data-round-check="'+i+'" '+(ticks[i]?'checked':'')+'> '+esc(point)+'</label>':(ticks[i]?'已覆盖 · ':'')+esc(point))+'</li>').join("")+'</ol>'+legacy+
+ (related?'<details><summary>相同主题的案例示范</summary><p>'+esc(related.worked)+'</p>'+routeLink("concept/"+related.key,"学习对应知识点")+'</details>':"")+
+ (editable?'<div class="row">'+mButton(kept?"移出错题集":"加入错题集","data-wrong-toggle",kept?"remove":"add")+'</div>':"")+'</article>';
 }
 function showMock(){
  const t=bankTrack,db=readRounds(t),s=liveSet(db);
@@ -3271,24 +3250,23 @@ function showSet(){
  const t=bankTrack,db=readRounds(t),s=db.sets.find(x=>x.id===mockSetId&&x.answers.length===3);
  if(!s){mockHub();return}
  courseHeader("本场面试复盘",tracks[t]+" · "+new Date(s.completed).toLocaleString("zh-CN",{hour12:false}));
- const singles=s.answers.filter(a=>a.score<60).length;
- main.innerHTML=routeLink(mockLink(t),"← 本板块面试","backLink")+'<section class="mockIntro"><div><h2>平均 '+meanLabel(s)+' 分</h2><p>'+ (failedSet(s)?"整套平均低于 60 分，三题已收进本板块错题集。":singles?singles+" 道单题低于 60 分，已收进本板块错题集。":"三题均达到 60 分。")+'</p></div><div class="row">'+routeLink("wrong/"+t,"打开错题集","buttonLink")+mButton("随机面试回答","data-mock-start",t,true)+'</div></section>'+s.answers.map(scoreCard).join("")+gradingExplanation();
+ main.innerHTML=routeLink("review/rounds","回到复盘中心","backLink")+'<section class="mockIntro"><div><h2 id="roundCoverage">'+coverageLabel(s)+'</h2><p>对照每题的参考拆解，勾选已经说清的要点。</p></div><div class="row">'+routeLink("wrong/"+t,"打开错题集","buttonLink")+mButton("随机面试回答","data-mock-start",t,true)+'</div></section>'+s.answers.map(a=>scoreCard(a,s.id,db)).join("")+gradingExplanation();
 }
 function showWrong(){
  const t=bankTrack,db=readRounds(t),items=[...wrongIndex(db).values()].reverse();
- courseHeader(tracks[t]+" · 错题集","查看入集原因、上次作答和采分明细，再用同一题验证改进。");
- main.innerHTML=routeLink(mockLink(t),"← 本板块面试","backLink")+'<div class="row"><h2>收录 '+items.length+' 题</h2>'+mButton("随机面试回答","data-mock-start",t,true)+'</div>'+
+ courseHeader(tracks[t]+" · 错题集","回看收录时的回答，对照参考要点，再练一次。");
+ main.innerHTML=routeLink("review/rounds","复盘中心","backLink")+'<div class="row"><h2>收录 '+items.length+' 题</h2>'+mButton("随机面试回答","data-mock-start",t,true)+'</div>'+
  (items.length?items.map(item=>{
    const q=bankMap[item.id],last=item.sets.at(-1),retry=db.retries[item.id]?.at(-1);
-   return '<section class="card"><div class="kicker">'+esc(q.topic)+'</div><h3>'+esc(q.prompt)+'</h3><p>'+[last.single?"单题低于 60 分":"",last.whole?"整套平均低于 60 分":""].filter(Boolean).join(" · ")+'　上次入集 '+item.last.score+' 分'+(retry?'　最近重练 '+retry.score+' 分':'')+'</p><details><summary>当次作答与失分点</summary>'+scoreCard(item.last)+'</details><div class="row">'+routeLink("retry/"+t+"/"+q.id,"重练本题","buttonLink")+(db.sets.some(s=>s.id===last.id&&s.completed)?routeLink("result/"+t+"/"+last.id,"查看当次整套"):"")+'</div></section>';
- }).join(""):'<p class="empty">本板块尚未收录错题。提交低于 60 分的单题或整套后，会在这里保留记录。</p>')+gradingExplanation();
+   return '<section class="card"><div class="kicker">'+esc(q.topic)+'</div><h3>'+esc(q.prompt)+'</h3><p>'+[last.manual?"手动收录":"",last.single?"单题低于 60 分":"",last.whole?"整套平均低于 60 分":""].filter(Boolean).join(" · ")+(retry?'　已重练':'')+'</p><details><summary>当次作答与参考要点</summary>'+scoreCard(item.last,last.id,db)+'</details><div class="row">'+routeLink("retry/"+t+"/"+q.id,"重练本题","buttonLink")+(db.sets.some(s=>s.id===last.id&&s.completed)?routeLink("result/"+t+"/"+last.id,"查看当次整套"):"")+'</div></section>';
+ }).join(""):'<p class="empty">本板块尚未收录错题。可从面试结果中把想重练的题加入这里。</p>')+gradingExplanation();
 }
 function showRetry(){
  const t=bankTrack,db=readRounds(t),q=bankMap[mockRetryId];
  if(!q||q.track!==t||!wrongIndex(db).has(q.id)){showWrong();return}
  courseHeader("错题重练",tracks[t]+" · "+q.topic);
  const history=db.retries[q.id]||[];
- main.innerHTML=routeLink("wrong/"+t,"← 本板块错题集","backLink")+interviewForm(q,draftKey(t,"retry"+history.length,q.id),"retry")+(history.length?'<h2>最近重练结果</h2>'+scoreCard(history.at(-1)):"");
+ main.innerHTML=routeLink("wrong/"+t,"← 本板块错题集","backLink")+interviewForm(q,draftKey(t,"retry"+history.length,q.id),"retry")+(history.length?'<h2>最近重练结果</h2>'+scoreCard(history.at(-1),"retry",db):"");
 }
 function roundDashboard(){
  const paths={hub:mockHub,mock:showMock,wrong:showWrong,result:showSet,retry:showRetry};
@@ -3311,7 +3289,7 @@ document.addEventListener("submit",async e=>{
  const answer=f.querySelector("textarea").value.trim(),btn=f.querySelector("button");
  if(!answer){toast("请先写下你的回答。");return}if(btn.disabled)return;btn.disabled=true;
  const q=bankMap[f.dataset.roundQuestion],t=q.track,mode=f.dataset.roundForm,k=f.dataset.sessionKey;
- const record={qid:q.id,text:answer,time:Date.now(),...gradeInterviewAnswer(q,answer)};
+ const record={qid:q.id,text:answer,time:Date.now()};
  let destination="";
  try{
    await updateRounds(t,db=>{
@@ -3333,10 +3311,44 @@ document.addEventListener("submit",async e=>{
 function roundReviewLinks(){
  const rows=tracks.map((name,t)=>{
    const db=readRounds(t),last=db.sets.filter(s=>s.completed).at(-1);
-   return '<div class="entry"><strong>'+esc(name)+'</strong><div class="row">'+routeLink("wrong/"+t,"错题集（"+wrongIndex(db).size+"）")+(last?routeLink("result/"+t+"/"+last.id,"最近一场 · "+meanLabel(last)+" 分"):routeLink("bank/"+t,"进入模拟面试"))+'</div></div>';
+   return '<div class="entry"><strong>'+esc(name)+'</strong><div class="row">'+routeLink("wrong/"+t,"错题集（"+wrongIndex(db).size+"）")+routeLink("bank/"+t,"本板块面试")+'</div>'+listSets(t,db.sets.filter(s=>s.completed))+'</div>';
  });
  return '<section><h2>随机面试复盘</h2><div class="entries">'+rows.join("")+'</div></section>';
 }
+document.addEventListener("change",async e=>{
+ const input=e.target;
+ if(input.dataset.roundCheck===undefined)return;
+ const card=input.closest(".scoreCard"),{reviewRef,reviewQ}=card.dataset;
+ const q=bankMap[reviewQ],index=Number(input.dataset.roundCheck),checked=input.checked;
+ const result=await updateRounds(q.track,db=>{
+   const set=db.sets.find(s=>s.id===reviewRef);
+   const a=reviewRef==="retry"?db.retries[q.id]?.at(-1):set?.answers.find(a=>a.qid===q.id);
+   if(!a)return false;
+   a.ticks??=q.rubric.map(()=>false);
+   a.ticks[index]=checked;
+   return {count:a.ticks.filter(Boolean).length,label:set?coverageLabel(set):""};
+ });
+ if(result&&card.isConnected){
+   card.querySelector(".coverCount").textContent="已覆盖 "+result.count+" / "+q.rubric.length+" 项";
+   if(result.label&&document.getElementById("roundCoverage"))document.getElementById("roundCoverage").textContent=result.label;
+ }
+});
+document.addEventListener("click",async e=>{
+ const button=e.target.closest("[data-wrong-toggle]");if(!button||button.disabled)return;
+ const {reviewRef,reviewQ}=button.closest(".scoreCard").dataset,q=bankMap[reviewQ];
+ const keep=button.dataset.wrongToggle==="add";
+ button.disabled=true;
+ try{
+   await updateRounds(q.track,db=>{
+     db.selections??={};
+     db.selections[q.id]={keep,set:reviewRef};
+   });
+   if(!button.isConnected)return;
+   if(bankSub==="wrong"){showWrong();main.querySelector("h2")?.setAttribute("tabindex","-1");main.querySelector("h2")?.focus({preventScroll:true})}
+   else{button.textContent=keep?"移出错题集":"加入错题集";button.dataset.wrongToggle=keep?"remove":"add"}
+   toast(keep?"已加入错题集":"已移出错题集");
+ }finally{button.disabled=false}
+});
 
 // Each node has one monotonic marker so visits in different tabs can be merged.
 const progressPrefix="study-room-course-progress-v1/";
@@ -3388,7 +3400,7 @@ function trackProgress(t){
     const a=attempts.at(-1);
     if(a&&assigned.has(id))remember(id,a.time,a.score<60);
   }
-  const pending=[...latest.values()].filter(item=>item.pending).length;
+  const pending=[...assigned.keys()].filter(id=>db.selections?.[id]?.keep||latest.get(id)?.pending).length;
   return {t,read,done,total:nodes.length,rounds:db.sets.filter(s=>s.completed).length,pending};
 }
 function percentOf(n,total){return total?Math.round(n/total*100):0}
@@ -3402,7 +3414,7 @@ function progressPanel(){
   const total=sum("total"),done=sum("done"),pct=percentOf(done,total);
   return '<section class="studyBoard" aria-label="五个板块学习进度"><div class="boardSummary"><h2>整体完成度</h2><div class="completionRing" style="--portion:'+pct+'%"><div><strong>'+pct+'<small>%</small></strong><span>案例已完成</span></div></div><p><strong>'+done+'</strong> / '+total+' 个知识点</p><a href="#homeGraph" data-to-graph>查看知识图谱 ↓</a></div><div class="boardDetail"><table><caption>各板块学习情况</caption><thead><tr><th scope="col">学习板块</th><th scope="col">学习进度</th><th scope="col">练习完成度</th><th scope="col">面试</th><th scope="col">待巩固</th></tr></thead><tbody>'+rows.map(({t,read,done,total,rounds,pending})=>
     '<tr data-progress-track="'+t+'"><th scope="row">'+routeLink("course/"+t,tracks[t])+'</th><td>'+progressMetric("已读",read,total,"readMetric")+'</td><td>'+progressMetric("已练",done,total,"doneMetric")+'</td><td>'+routeLink("bank/"+t,rounds+" 场","countLink")+'</td><td>'+routeLink("wrong/"+t,pending+" 题","countLink")+'</td></tr>'
-  ).join("")+'</tbody></table><details class="boardKey"><summary>进度怎么算？</summary><p>打开知识点计为已读。提交同类案例或该知识点的随堂测试计为已练，每个知识点只计一次。整体完成度按全部知识点计算。</p><p>面试统计已交齐三题的场次。入集题目在后续作答达标后移出待巩固数，历史作答仍保存在错题集。</p></details></div></section>';
+  ).join("")+'</tbody></table><details class="boardKey"><summary>进度怎么算？</summary><p>打开知识点计为已读。提交同类案例或该知识点的随堂测试计为已练，每个知识点只计一次。整体完成度按全部知识点计算。</p><p>面试统计已交齐三题的场次。待巩固包含手动收录的题目，以及尚待复习的旧版错题。可在错题集里手动移出。</p></details></div></section>';
 }
 document.addEventListener("click",e=>{
   if(!e.target.closest("[data-to-graph]"))return;
@@ -3419,5 +3431,170 @@ window.addEventListener("storage",e=>{
   if(board)board.innerHTML=progressPanel();
 });
 loadCourseProgress();
+
+const resourceTypes=[
+ ["面经与经验复盘",/面经|复盘|经验|回忆题/],
+ ["课程与讲义",/课程|讲义|教程/],
+ ["练习、工具与数据",/练习|数据集|沙盘|工具|题库/],
+ ["行业与考情观察",/报道|报告|观察|行业/],
+ ["公告与官方文档",/公告|大纲|官方|手册|指南|文档/],
+ ["书籍与专栏",/图书|书籍|专栏/],
+ ["岗位与招录条件",/岗位|招聘|招录|专业条件/]
+];
+function resourceType(r){return resourceTypes.find(([,pattern])=>pattern.test(r.k))?.[0]||"公告与官方文档"}
+function resourceTags(r){
+ const fields=r.k+" "+r.t+" "+r.d;
+ return [["免费",/免费/],["校招",/校招|校园招聘/],["社招",/社招|社会招聘/]].filter(([,pattern])=>pattern.test(fields)).map(([tag])=>tag);
+}
+
+let reviewSection="quiz";
+const reviewSections=[["quiz","随堂测记录"],["single","单题追问复盘"],["rounds","模拟面试与错题集"]];
+function reviewView(){
+ courseHeader("复盘中心","回看原答、参考要点和下次要改的地方。");
+ const tabs=reviewSections.map(([id,label])=>'<a class="routeLink" href="#review/'+id+'" '+(reviewSection===id?'aria-current="page"':'')+'>'+label+'</a>').join("");
+ const content=reviewSection==="rounds"?roundReviewLinks():reviewSection==="single"?'<h2>单题追问复盘</h2>'+interviewLogMarkup():quizReviewMarkup();
+ main.innerHTML='<div class="reviewBar"><nav aria-label="复盘类型">'+tabs+'</nav><button type="button" class="plain" data-archive-open>学习档案</button></div><section class="reviewPane">'+content+'</section>';
+}
+function firstSteps(){
+ if(nodeStatus.size||trackOrder.some(t=>readRounds(t).sets.length)||book.logs.length)return "";
+ return '<nav class="firstSteps" aria-label="开始学习"><strong>今天想练什么</strong>'+routeLink("interview","准备面试")+'<a href="#projectHeading" data-study-anchor="projectHeading">练业务交付</a><a href="#graphHeading" data-study-anchor="graphHeading">系统学知识点</a></nav>';
+}
+document.addEventListener("click",e=>{
+ const link=e.target.closest("[data-study-anchor]");
+ if(!link)return;
+ const target=document.getElementById(link.dataset.studyAnchor);
+ if(!target)return;
+ e.preventDefault();
+ target.setAttribute("tabindex","-1");
+ target.focus({preventScroll:true});
+ target.scrollIntoView({behavior:"instant",block:"start"});
+});
+
+const archiveFormat="scenario-study-room";
+const isObject=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+const strings=values=>values.every(value=>typeof value==="string");
+const archiveKey=k=>k===key||k===interviewKey||
+ /^study-room-course-progress-v1\/[12]\/[0-4]-\d+$/.test(k)||
+ /^study-room-random-rounds-v1\/(?:[0-4]|draft\/[0-4]\/[\w-]+\/b[0-4]-\d+)$/.test(k);
+function archiveSnapshot(){
+ const entries={};
+ for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+   if(archiveKey(k))entries[k]=localStorage.getItem(k);
+ }
+ entries[key]=JSON.stringify(saved);
+ entries[interviewKey]=JSON.stringify(book);
+ for(const t of pendingStorage)entries[mockPrefix+t]=JSON.stringify(readRounds(t));
+ for(const [k,v] of mockDraftMemory)entries[k]=v;
+ for(const [id,level] of nodeStatus)entries[progressPrefix+level+"/"+id]="1";
+ return entries;
+}
+function validateArchive(file){
+ const fail=()=>{throw Error("备份文件格式无效，当前学习资料未更改。")};
+ if(!isObject(file)||file.format!==archiveFormat||file.version!==1||!isObject(file.entries))fail();
+ const knownId=id=>typeof id==="string"&&Object.hasOwn(bankMap,id);
+ const time=n=>Number.isFinite(n)&&n>=0&&n<8640000000000000;
+ const answer=(a,t)=>isObject(a)&&knownId(a.qid)&&bankMap[a.qid].track===t&&typeof a.text==="string"&&time(a.time)&&
+   (a.ticks===undefined||Array.isArray(a.ticks)&&a.ticks.every(v=>typeof v==="boolean"))&&
+   (a.score===undefined||Number.isFinite(a.score)&&(!a.points||Array.isArray(a.points)&&a.points.every(p=>isObject(p)&&strings([p.label,p.evidence])&&Number.isFinite(p.earned)&&Number.isFinite(p.max))));
+ const safeEntries=Object.create(null);
+ for(const [k,raw] of Object.entries(file.entries)){
+   if(!archiveKey(k)||typeof raw!=="string")fail();
+   if(k.startsWith(progressPrefix)){if(raw!=="1"||!courseNodes.has(k.split("/").at(-1)))fail()}
+   else if(k.startsWith(mockPrefix+"draft/")){
+     const fields=k.split("/"),qid=fields.at(-1);
+     if(!knownId(qid)||bankMap[qid].track!==Number(fields[2]))fail();
+   }else{
+     const value=JSON.parse(raw);if(!isObject(value))fail();
+     if(k===key){
+       if(!Array.isArray(value.history)||!isObject(value.drafts)||!value.history.every(a=>isObject(a)&&ids.includes(a.id)&&time(a.time)&&
+         Array.isArray(a.a)&&strings([a.w,a.self,a.note])&&Number.isFinite(a.score)))fail();
+       if(!Object.values(value.drafts).every(d=>isObject(d)&&Array.isArray(d.a)&&typeof d.w==="string"))fail();
+       if(value.tryCases!==undefined&&(!isObject(value.tryCases)||!Object.values(value.tryCases).every(d=>isObject(d)&&typeof d.answer==="string"&&typeof d.checked==="boolean")))fail();
+       if(value.lastCoursePath!==undefined&&typeof value.lastCoursePath!=="string")fail();
+     }else if(k===interviewKey){
+       if(!Array.isArray(value.logs)||!isObject(value.draft)||
+         !value.logs.every(r=>isObject(r)&&knownId(r.id)&&time(r.time)&&Array.isArray(r.ticks)&&strings([r.answer,r.probe,r.follow,r.note])))fail();
+       if(!Object.values(value.draft).every(d=>isObject(d)&&Array.isArray(d.ticks)&&strings([d.answer,d.follow,d.note])))fail();
+     }else{
+       const t=Number(k.at(-1));
+       if(!Array.isArray(value.sets)||!isObject(value.retries)||!value.sets.every(s=>isObject(s)&&typeof s.id==="string"&&
+          /^[\w-]+$/.test(s.id)&&Array.isArray(s.qids)&&s.qids.length===3&&new Set(s.qids).size===3&&
+          s.qids.every(id=>knownId(id)&&bankMap[id].track===t)&&Array.isArray(s.answers)&&s.answers.length<=3&&
+          s.answers.every((a,i)=>answer(a,t)&&a.qid===s.qids[i])&&(s.answers.length<3||time(s.completed))))fail();
+       if(!Object.entries(value.retries).every(([id,rows])=>knownId(id)&&Array.isArray(rows)&&rows.every(a=>answer(a,t)&&a.qid===id)))fail();
+       if(value.selections!==undefined&&(!isObject(value.selections)||!Object.entries(value.selections).every(([id,r])=>knownId(id)&&isObject(r)&&typeof r.keep==="boolean"&&typeof r.set==="string")))fail();
+     }
+   }
+   safeEntries[k]=raw;
+ }
+ if(!(key in safeEntries)||!(interviewKey in safeEntries))fail();
+ return safeEntries;
+}
+function replaceArchive(entries){
+ const previous=archiveSnapshot();
+ function replace(values){
+   for(const k of Object.keys(archiveSnapshot()))localStorage.removeItem(k);
+   for(const [k,v] of Object.entries(values))localStorage.setItem(k,v);
+ }
+ try{replace(entries)}catch(error){
+   try{replace(previous)}catch{downloadArchive(previous);throw Error("浏览器存储写入失败，原记录已另存为备份文件。")}
+   throw Error("浏览器存储写入失败，原记录已恢复。");
+ }
+}
+function downloadFile(name,body,type){
+ const url=URL.createObjectURL(new Blob([body],{type}));
+ const link=document.createElement("a");link.href=url;link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function downloadArchive(entries){
+ downloadFile("情景研习室-学习备份.json",JSON.stringify({format:archiveFormat,version:1,entries},null,2),"application/json");
+}
+function archiveMarkdown(){
+ const text=["# 情景研习室复盘笔记","## 随堂测"];
+ for(const a of saved.history)text.push("### "+getLesson(a.id).title,"作答："+a.w,"复盘："+(a.note||"尚未填写"));
+ text.push("## 单题追问");
+ for(const a of book.logs)text.push("### "+bankMap[a.id].topic,"主答："+a.answer,"追问："+a.probe,"追答："+a.follow,"复盘："+(a.note||"尚未填写"));
+ text.push("## 随机面试");
+ for(const t of trackOrder){
+   const db=readRounds(t),wrong=wrongIndex(db);
+   const attempts=db.sets.flatMap(s=>s.answers);
+   for(const a of attempts.concat(Object.values(db.retries).flat())){
+     const q=bankMap[a.qid];
+     text.push("### "+tracks[t]+" · "+q.topic,q.prompt,"作答："+a.text,...q.rubric.map((point,i)=>"- ["+(a.ticks?.[i]?"x":" ")+"] "+point),wrong.has(q.id)?"已加入错题集":"");
+   }
+ }
+ return text.join("\n\n");
+}
+function openArchive(){
+ const dialog=document.getElementById("studyArchive");
+ dialog.querySelector("[data-reset-confirm]").hidden=true;
+ dialog.showModal();
+}
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-archive-open],[data-archive-action]");if(!button)return;
+ const dialog=document.getElementById("studyArchive"),message=dialog.querySelector("[role=status]");
+ message.textContent="";
+ if(button.hasAttribute("data-archive-open")){openArchive();return}
+ try{
+   if(button.dataset.archiveAction==="json"){downloadArchive(archiveSnapshot());message.textContent="已发起 JSON 下载。"}
+   if(button.dataset.archiveAction==="markdown"){downloadFile("情景研习室-复盘笔记.md",archiveMarkdown(),"text/markdown;charset=utf-8");message.textContent="已发起 Markdown 下载。"}
+   if(button.dataset.archiveAction==="reset")dialog.querySelector("[data-reset-confirm]").hidden=false;
+   if(button.dataset.archiveAction==="cancel")dialog.querySelector("[data-reset-confirm]").hidden=true;
+   if(button.dataset.archiveAction==="confirm"){
+     replaceArchive({});location.reload();
+   }
+ }catch(error){message.textContent=error.message}
+});
+document.addEventListener("change",async e=>{
+ const input=e.target;if(input.id!=="archiveFile"||!input.files.length)return;
+ const file=input.files[0],status=document.querySelector("#studyArchive [role=status]");
+ input.value="";
+ try{
+   const entries=validateArchive(JSON.parse(await file.text()));
+   if(window.confirm("用此备份替换当前浏览器里的所有学习记录？")){replaceArchive(entries);location.reload()}
+   else status.textContent="已取消恢复。";
+ }catch(error){status.textContent=error instanceof SyntaxError?"无法读取此 JSON 备份。":error.message}
+});
 
 readRoute();</script></body></html>
