@@ -197,6 +197,55 @@ html{scroll-behavior:auto}
 .archiveReset{margin-top:17px;border-top:1px solid var(--line);padding-top:10px}
 .archiveReset>[hidden]{display:none}
 #archiveFile{width:100%;max-width:280px;display:block;margin:3px 0;color:var(--muted)}
+
+.unifiedCatalog{margin:24px 0 28px}
+.unifiedCatalog .sectionLine{margin-bottom:12px}
+.catalogTracks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.catalogTracks .trackBtn{text-decoration:none;padding:8px 15px}
+.catalogTracks .trackBtn.on{color:var(--on-accent)}
+.catalogIntro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;background:var(--tint);border:1px solid var(--line);border-radius:9px;}
+.catalogIntro h3{font-size:1.16rem;color:var(--heading)}
+.catalogIntro p{color:var(--muted);margin-top:3px}
+.catalogIntro>span{flex:none;color:var(--accent);font-size:.9rem;font-weight:650}
+.catalogNext{margin:12px 0 16px}
+.coursePlanGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.48fr);gap:16px;align-items:start}
+.catalogChapters,.catalogPractice{display:grid;gap:8px}
+.catalogChapters>p{font-size:.91rem}
+.catalogChapter{border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden}
+.catalogChapter summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;padding:11px 14px;font-weight:650;list-style:none}
+.catalogChapter summary::-webkit-details-marker{display:none}
+.catalogChapter summary>span:first-child::before{content:"+";display:inline-block;width:18px;color:var(--accent)}
+.catalogChapter[open]>summary>span:first-child::before{content:"−"}
+.catalogChapter summary:hover,.catalogChapter[open]>summary{background:var(--surface)}
+.catalogChapter small,.chapterCount{font-size:.82rem;color:var(--muted);font-weight:450}
+.chapterCount{white-space:nowrap}
+.catalogChapterBody{border-top:1px solid var(--faint);padding:10px 14px}
+.catalogChapterBody>p:first-child{color:var(--muted);font-size:.92rem}
+.chapterOutput{background:var(--example-bg);border-left:3px solid var(--example-rule);border-radius:4px;padding:8px 10px;font-size:.92rem}
+.catalogChapterBody ol{padding-left:22px;margin:9px 0 0}
+.catalogChapterBody li{padding:5px 0;border-bottom:1px solid var(--faint)}
+.catalogChapterBody li:last-child{border:0}
+.catalogLesson{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.catalogLesson a{text-decoration:none}.catalogLesson a:hover{text-decoration:underline}
+.lessonState{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.lessonState[data-state="2"]{color:var(--accent);font-weight:650}
+.catalogQuizzes{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:.83rem}
+.catalogPractice{background:transparent;border:0;border-radius:0;overflow:visible}
+.catalogPractice .card{padding:14px 16px;margin:0}
+.catalogPractice h4{margin:0 0 6px;font-size:1rem}
+.catalogPractice .projectChoice{padding:7px 0}
+.catalogPractice .projectChoice h3{font-size:1rem;margin:0}
+.catalogPractice .projectChoice p{font-size:.89rem}
+.catalogPractice details{border-top:1px solid var(--faint);padding:5px 0}
+.catalogPractice summary{cursor:pointer;font-weight:650}
+.catalogPractice details p,.catalogPractice details li{font-size:.9rem}
+#catalogHeading:focus{outline:none!important}
+@media(max-width:760px){
+ .coursePlanGrid{grid-template-columns:1fr}
+ .catalogIntro{display:block;padding:12px 14px}
+ .catalogTracks .trackBtn{font-size:.87rem;padding:6px 9px}
+ .catalogChapter summary{flex-wrap:wrap;gap:2px 8px}
+}
 </style><script>(()=>{
   const choices=[
     ["sage","雾绿","灰绿色底，适合日常学习"],
@@ -2725,7 +2774,9 @@ function dashboard(){
   const count=[...courseNodes.values()].length;
   const resume=saved.lastCoursePath || (saved.lastVisit && ids.includes(saved.last)?"lesson/"+saved.last:"");
   courseHeader("学习进度总览","查看五个方向读到了哪一步，还有哪些案例可以练。");
-  main.innerHTML=firstSteps()+'<div id="progressOverview">'+progressPanel()+'</div><div class="sectionLine"><h2 id="graphHeading" tabindex="-1">课程知识图谱</h2></div><div class="atlasMeta"><span>'+trackOrder.length+' 个方向</span><i></i><span>'+courseTrees.reduce((sum,x)=>sum+x.length,0)+' 章</span><i></i><span>'+count+' 个知识点</span>'+(resume?routeLink(resume,"继续上次学习 →","resumeLink"):'')+'</div><div id="homeGraph"></div><div class="sectionLine"><h2 id="projectHeading" tabindex="-1">业务实训</h2><span>'+workshops.length+' 项完整任务</span></div><div class="homeTracks">'+trackOrder.map(t=>'<article class="card homeTrack"><h3>'+routeLink("course/"+t,tracks[t])+'</h3><div class="homeProjectLinks">'+workshops.filter(p=>p.track===t).map(p=>routeLink("project/"+p.key,p.title)).join("")+'</div></article>').join("")+'</div>';
+  const track=trackOrder.includes(saved.catalogTrack)?saved.catalogTrack:trackOrder[0];
+  main.innerHTML=firstSteps()+'<div id="progressOverview">'+progressPanel()+'</div>'+courseCatalog(track,true)+
+    '<div class="sectionLine"><h2 id="graphHeading" tabindex="-1">课程知识图谱</h2></div><div class="atlasMeta"><span>'+trackOrder.length+' 个方向</span><i></i><span>'+courseTrees.reduce((sum,x)=>sum+x.length,0)+' 章</span><i></i><span>'+count+' 个知识点</span>'+(resume?routeLink(resume,"继续上次学习","resumeLink"):'')+'</div><div id="homeGraph"></div>';
   mountKnowledgeGraph(document.getElementById("homeGraph"));
 }
 function setRoute(hash){
@@ -2764,7 +2815,11 @@ function readRoute(focus=false){
     page=["interview","resources","review"].includes(path)?path:"learn";
     if(page==="interview")bankSub="hub";
   }
-  if(["course","concept","project"].includes(page)){saved.lastCoursePath=path;persist()}
+  if(["course","concept","project","lesson"].includes(page)){
+    saved.catalogTrack=page==="course"?activeTrack:page==="concept"?activeNode.track:page==="project"?activeProject.track:Number(id.split("-")[0]);
+  }
+  if(["concept","project"].includes(page)){saved.lastCoursePath=path;persist()}
+  if(page==="course")persist();
   if(page==="lesson"){saved.lastCoursePath="lesson/"+id;saved.last=id; saved.lastVisit=true; persist()}
   render();
   if(focus)document.getElementById("heading").focus({preventScroll:true});
@@ -2830,7 +2885,7 @@ function projectChoices(track){
 }
 function directionView(){
   const t=activeTrack;courseHeader(tracks[t],trackDescriptions[t]);
-  main.innerHTML=trail(t,"课程总览")+'<div class="courseColumns"><section class="card syllabus"><h2>课程知识树</h2>'+treeMarkup(t)+'</section><div class="courseRight"><section class="card"><h2>按实际任务学</h2><div class="projectList">'+projectChoices(t)+'</div></section><section class="card"><h2>延伸课程</h2><div class="resourceLinks">'+teachingLinks[t].map(([title,url])=>'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(title)+'</a>').join("")+'</div><p class="muted">部分外部课程需要登录，站内文字讲解和练习可直接使用。</p></section></div></div>';
+  main.innerHTML=trail(t,"课程总览")+courseCatalog(t)+'<section class="card"><h2>延伸课程</h2><div class="resourceLinks">'+teachingLinks[t].map(([title,url])=>'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(title)+'</a>').join("")+'</div></section>';
 }
 function readNode(n,showHeading=true){
   recordNode(n.key,1);
@@ -3412,16 +3467,10 @@ function progressPanel(){
   const rows=trackOrder.map(trackProgress);
   const sum=k=>rows.reduce((value,row)=>value+row[k],0);
   const total=sum("total"),done=sum("done"),pct=percentOf(done,total);
-  return '<section class="studyBoard" aria-label="五个板块学习进度"><div class="boardSummary"><h2>整体完成度</h2><div class="completionRing" style="--portion:'+pct+'%"><div><strong>'+pct+'<small>%</small></strong><span>案例已完成</span></div></div><p><strong>'+done+'</strong> / '+total+' 个知识点</p><a href="#homeGraph" data-to-graph>查看知识图谱 ↓</a></div><div class="boardDetail"><table><caption>各板块学习情况</caption><thead><tr><th scope="col">学习板块</th><th scope="col">学习进度</th><th scope="col">练习完成度</th><th scope="col">面试</th><th scope="col">待巩固</th></tr></thead><tbody>'+rows.map(({t,read,done,total,rounds,pending})=>
+  return '<section class="studyBoard" aria-label="五个板块学习进度"><div class="boardSummary"><h2>整体完成度</h2><div class="completionRing" style="--portion:'+pct+'%"><div><strong>'+pct+'<small>%</small></strong><span>案例已完成</span></div></div><p><strong>'+done+'</strong> / '+total+' 个知识点</p><a href="#catalogHeading" data-study-anchor="catalogHeading">查看课程目录</a></div><div class="boardDetail"><table><caption>各板块学习情况</caption><thead><tr><th scope="col">学习板块</th><th scope="col">学习进度</th><th scope="col">练习完成度</th><th scope="col">面试</th><th scope="col">待巩固</th></tr></thead><tbody>'+rows.map(({t,read,done,total,rounds,pending})=>
     '<tr data-progress-track="'+t+'"><th scope="row">'+routeLink("course/"+t,tracks[t])+'</th><td>'+progressMetric("已读",read,total,"readMetric")+'</td><td>'+progressMetric("已练",done,total,"doneMetric")+'</td><td>'+routeLink("bank/"+t,rounds+" 场","countLink")+'</td><td>'+routeLink("wrong/"+t,pending+" 题","countLink")+'</td></tr>'
   ).join("")+'</tbody></table><details class="boardKey"><summary>进度怎么算？</summary><p>打开知识点计为已读。提交同类案例或该知识点的随堂测试计为已练，每个知识点只计一次。整体完成度按全部知识点计算。</p><p>面试统计已交齐三题的场次。待巩固包含手动收录的题目，以及尚待复习的旧版错题。可在错题集里手动移出。</p></details></div></section>';
 }
-document.addEventListener("click",e=>{
-  if(!e.target.closest("[data-to-graph]"))return;
-  e.preventDefault();
-  const graph=document.getElementById("graphHeading");
-  if(graph){graph.focus({preventScroll:true});graph.scrollIntoView({block:"start"})}
-});
 window.addEventListener("storage",e=>{
   if(e.key?.startsWith(progressPrefix) && e.newValue){
     const [level,key]=e.key.slice(progressPrefix.length).split("/");
@@ -3457,7 +3506,7 @@ function reviewView(){
 }
 function firstSteps(){
  if(nodeStatus.size||trackOrder.some(t=>readRounds(t).sets.length)||book.logs.length)return "";
- return '<nav class="firstSteps" aria-label="开始学习"><strong>今天想练什么</strong>'+routeLink("interview","准备面试")+'<a href="#projectHeading" data-study-anchor="projectHeading">练业务交付</a><a href="#graphHeading" data-study-anchor="graphHeading">系统学知识点</a></nav>';
+ return '<nav class="firstSteps" aria-label="开始学习"><strong>今天想练什么</strong>'+routeLink("interview","准备面试")+'<a href="#projectHeading" data-study-anchor="projectHeading">练业务交付</a><a href="#catalogHeading" data-study-anchor="catalogHeading">按课程计划学</a></nav>';
 }
 document.addEventListener("click",e=>{
  const link=e.target.closest("[data-study-anchor]");
@@ -3595,6 +3644,87 @@ document.addEventListener("change",async e=>{
    if(window.confirm("用此备份替换当前浏览器里的所有学习记录？")){replaceArchive(entries);location.reload()}
    else status.textContent="已取消恢复。";
  }catch(error){status.textContent=error instanceof SyntaxError?"无法读取此 JSON 备份。":error.message}
+});
+
+const chapterExercises=[
+  [
+    "用一张表写清收入、退款率和订单口径。用两行样例订单验证是否重复计数。",
+    "画出从进入页面到支付成功的漏斗。标出异常环节和要核对的埋点，再写一条留存查询。",
+    "写一份实验或准实验方案，列出分组、观察窗、主指标、护栏指标和结果判断条件。",
+    "完成一页运营建议，写清面向哪些人或商家、投入多少、怎样验证增量、什么情况下暂停。"
+  ],
+  [
+    "做一次限时基线练习，记录各模块正确率、用时和漏答数。选两项薄弱点排进下一轮训练。",
+    "先按题型各练一组，再按目标试卷的要求限时做整卷。复盘时比较答题顺序、跳题和检查时间。",
+    "选一份材料，先列要点和出处，再完成一题归纳或公文。根据漏点、越界内容和表达不清的问题重写。",
+    "录下自己的结构化回答。用一道统计调查情景题练异常核实、当事人沟通和向负责人回报。"
+  ],
+  [
+    "画出客户的使用者、决策者和验收人。做一轮需求访谈，把现状、影响、目标和待确认问题写成纪要。",
+    "做一份试点验证表，列出客户目标、演示步骤、验收条件、成本与方案边界。",
+    "用一个试点需求写出验收用例。逐项注明预期结果、负责人与签收证据。",
+    "完成一份故障更新和恢复核验，并用实际使用数据提出一项后续采用或服务改进措施。"
+  ],
+  [
+    "选一张教学订单，沿物料清单、库存和工单画出追溯关系，列出缺料和口径异常。",
+    "做一张有限产能下的排程表。给出拆单计划、能承诺的交货日期和下一次回报时间。",
+    "对齐两家报价的模具费、单位价、交期和质量风险，做出可复核的比选表和采购建议。",
+    "用批次、机台和班次定位质量异常。写清隔离范围、复检条件与改善后验证口径。",
+    "选 PM、BD 或新品导入练一次交接。写清谁确认客户需求、谁管里程碑、谁签试产放行。"
+  ],
+  [
+    "改写一段容易引发争执的回复，分别写出观察到的事实、对方的诉求和下一步要核对的内容。",
+    "写一次风险通报和交接消息，明确优先级、责任人、交付时间和对方怎么确认接手。",
+    "对一个超出权限或工时的请求，练习说明边界、提供可接受的替代方案，并约定回复节点。",
+    "模拟一次投诉或跨部门冲突，分别写出当场回应、私下核实和事后回访。"
+  ]
+];
+const lessonLinksByNode=new Map();
+for(const lessonId of ids){
+  const node=lessonConcept(lessonId);
+  if(!lessonLinksByNode.has(node.key))lessonLinksByNode.set(node.key,[]);
+  lessonLinksByNode.get(node.key).push(lessonId);
+}
+
+function coursePlan(t){
+  const chapters=courseTrees[t],nodes=trackNodes(t);
+  const next=nodes.find(n=>!nodeStatus.has(n.key))||nodes.find(n=>nodeStatus.get(n.key)!==2);
+  const currentChapter=next?.chapter??0;
+  const totalCompleted=nodes.filter(n=>nodeStatus.get(n.key)===2).length;
+  return '<div class="catalogIntro"><div><h3>'+esc(tracks[t])+'</h3><p>'+esc(trackDescriptions[t])+'</p></div><span>'+totalCompleted+' / '+nodes.length+' 已练</span></div>'+
+    '<div class="row catalogNext">'+(next?routeLink("concept/"+next.key,(nodes.some(n=>nodeStatus.has(n.key))?"下一步 · ":"从第一课开始 · ")+next.name,"solidLink"):routeLink("review","本方向课程已练完，查看复盘","solidLink"))+routeLink("bank/"+t,"本板块模拟面试","buttonLink")+'</div>'+
+    '<div class="coursePlanGrid"><section class="catalogChapters" aria-label="课程目录与学习计划"><p class="muted">建议每次学 2–3 个知识点。先做完章内案例，再试着独立完成本章练习。</p>'+
+    chapters.map((chapter,index)=>{
+      const complete=chapter.nodes.filter(n=>nodeStatus.get(n.key)===2).length;
+      return '<details class="catalogChapter" '+(index===currentChapter?'open':'')+'><summary><span><small>第 '+(index+1)+' 章</small> '+esc(chapter.name)+'</span><span class="chapterCount">'+complete+'/'+chapter.nodes.length+' 已练</span></summary><div class="catalogChapterBody"><p>'+esc(chapter.aim)+'</p><p class="chapterOutput"><strong>本章练习</strong>　'+esc(chapterExercises[t][index])+'</p><ol>'+chapter.nodes.map(n=>{
+        const state=nodeStatus.get(n.key);
+        const linked=lessonLinksByNode.get(n.key)||[];
+        return '<li><div class="catalogLesson">'+routeLink("concept/"+n.key,n.name)+'<span class="lessonState" data-state="'+(state||0)+'">'+(state===2?'已练':state===1?'已读':'未开始')+'</span></div>'+
+          (linked.length?'<div class="catalogQuizzes">'+linked.map(id=>routeLink("lesson/"+id,"情景课 · "+getLesson(id).title)).join("")+'</div>':"")+'</li>';
+      }).join("")+'</ol></div></details>';
+    }).join("")+'</section><aside class="catalogPractice" aria-label="岗位专题与业务实训">'+
+    (t===3?'<section class="card"><h4>按岗位专题练</h4>'+roleGuides.map(role=>'<details><summary>'+esc(role.title)+'</summary><p>'+esc(role.entry)+'</p><ul>'+role.lessonIds.map(id=>'<li>'+routeLink("lesson/"+id,getLesson(id).title)+'</li>').join("")+'</ul></details>').join("")+'</section>':"")+
+    '<section class="card"><h4 id="projectHeading" tabindex="-1">业务实训</h4>'+projectChoices(t)+'</section></aside></div>';
+}
+
+function courseCatalog(t,onHome=false){
+  const controls=trackOrder.map(track=>onHome?
+    '<button type="button" class="trackBtn '+(t===track?'on':'')+'" aria-pressed="'+(t===track)+'" data-course-pick="'+track+'">'+esc(tracks[track])+'</button>':
+    '<a class="routeLink trackBtn '+(t===track?'on':'')+'" href="#course/'+track+'" '+(t===track?'aria-current="page"':'')+'>'+esc(tracks[track])+'</a>').join("");
+  return '<section class="unifiedCatalog" id="courseCatalog" aria-labelledby="catalogHeading"><div class="sectionLine"><h2 id="catalogHeading" tabindex="-1">课程目录与学习计划</h2></div><nav class="catalogTracks" aria-label="五个学习板块">'+controls+'</nav><div id="catalogPlan">'+coursePlan(t)+'</div></section>';
+}
+document.addEventListener("click",e=>{
+  const button=e.target.closest("[data-course-pick]");
+  if(!button||button.getAttribute("aria-pressed")==="true")return;
+  const track=Number(button.dataset.coursePick);
+  saved.catalogTrack=track;
+  persist();
+  for(const control of document.querySelectorAll("[data-course-pick]")){
+    const active=control===button;
+    control.setAttribute("aria-pressed",String(active));
+    control.classList.toggle("on",active);
+  }
+  document.getElementById("catalogPlan").innerHTML=coursePlan(track);
 });
 
 readRoute();</script></body></html>
