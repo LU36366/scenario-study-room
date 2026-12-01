@@ -1,23 +1,23 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafafa"><title>情景研习室 · 学习工作台</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f6f6;color:#2b2b2b;font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a9a9a9;outline-offset:3px}header{background:#333333;color:white}.top,.wrap{width:min(1250px,94%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}.brand{font-weight:750;letter-spacing:.12em;font-size:1.19rem;display:flex;align-items:center;gap:12px}.mark{display:flex;align-items:flex-end;gap:3px;transform:skewY(-11deg);height:25px}.mark b{width:6px;height:14px;background:#d4d4d4}.mark b:nth-child(2){height:23px}.mark b:nth-child(3){height:18px}.top nav{display:flex;align-self:stretch;gap:8px}.top button{color:#e6e6e6;background:none;border:0;border-bottom:3px solid transparent;padding:5px 17px}.top button.active{border-color:#d7d7d7;color:white;font-weight:700}.mast{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:36px 0 27px}.eyebrow,.kicker{font-size:.83rem;letter-spacing:.07em;font-weight:700;color:#5d5d5d}.line{display:inline-block;width:22px;height:3px;background:#949494;vertical-align:middle;margin-right:9px}h1,h2,h3,p{margin:0}h1{font:700 clamp(1.9rem,3vw,2.65rem)/1.4 "Songti SC","SimSun",serif;letter-spacing:.06em;margin:4px 0}.mast p,.muted,.source p,footer{color:#606060}.progressCard{width:200px;padding:13px 18px;background:#ececec;border-radius:12px}.meterText{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}.meterText strong{font-size:1.28rem}.meter{height:6px;background:#dadada;border-radius:8px;margin:6px 0}.meter span{display:block;height:100%;background:#666666;border-radius:8px}.grid{display:grid;grid-template-columns:269px minmax(0,1fr);gap:22px;align-items:start}aside,.paper,.card,.filters,.source,.entry{border:1px solid #dfdfdf;border-radius:15px;background:white}.sidehead{padding:18px 19px 9px;font-weight:700}.track{width:100%;border:0;border-top:1px solid #e6e6e6;background:#f8f8f8;text-align:left;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:650}.track small,.count{font:normal .83rem/1.6 system-ui;color:#5e5e5e}.track.chosen{color:#444444;background:#ebebeb}.lessonList{padding:4px 9px 10px}.lessonList button{width:100%;border:0;background:white;text-align:left;padding:9px 9px;font-size:.92rem;border-radius:7px;display:flex;gap:8px;align-items:center}.lessonList button:hover,.lessonList .here{background:#f1f1f1}.lessonList .here{font-weight:700;color:#515151}.disc{width:10px;height:10px;border:1px solid #a5a5a5;border-radius:50%;flex-shrink:0}.here .disc{border:3px solid #686868}.disc.done{background:#717171;border-color:#717171}aside{overflow:hidden}.paper{overflow:hidden}.cover{background:#3d3d3d;color:white;padding:25px 30px 27px;position:relative;isolation:isolate;overflow:hidden}.cover:after{content:"";position:absolute;inset:0 0 0 68%;z-index:-1;opacity:.18;background:repeating-linear-gradient(128deg,transparent 0 13px,#c2c2c2 13px 14px)}.cover .kicker{color:#dcdcdc}.cover h2{font:700 clamp(1.65rem,2.5vw,2.15rem)/1.4 "Songti SC","SimSun",serif;margin:6px 0 10px}.cover p{max-width:54em;color:#f5f5f5}.body{padding:24px 30px}.body h3,.card h3,.reviewTitle{font-size:1.15rem;margin:0 0 12px}.method{padding-left:1.5em;margin:0}.method li{padding-left:.35em;margin:.55em 0}.method li::marker{color:#5f5f5f;font-weight:bold}.tableBox{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:0 0 20px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #e2e2e2}th{background:#f1f1f1;color:#4d4d4d}.card{padding:23px 28px;margin-top:15px}.cardTitle{display:flex;justify-content:space-between;align-items:center;gap:14px}.tag{display:inline-block;color:#5a5a5a;background:#ededed;padding:2px 9px;border-radius:5px;font-size:.82rem}.question{border:0;border-top:1px solid #e5e5e5;padding:13px 0 5px;margin:12px 0}.question legend{font-weight:650;padding-right:10px}.opt{display:block;border:1px solid #dfdfdf;border-radius:8px;margin:6px 0;padding:8px 13px;cursor:pointer}.opt:hover,.opt:has(input:checked){background:#f3f3f3;border-color:#8c8c8c}.opt input{margin-right:8px;accent-color:#535353}.label{display:block;font-weight:650;margin:14px 0 6px}textarea,input[type=search],select{border:1px solid #c5c5c5;border-radius:8px;padding:9px 12px;background:white;color:#303030}textarea{display:block;width:100%;resize:vertical;min-height:85px}.primary,.plain,.linkbtn{border:1px solid #525252;border-radius:8px;padding:8px 16px;font-weight:650}.primary{color:white;background:#4b4b4b}.primary:hover{background:#3c3c3c}.plain{background:white}.linkbtn{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.feedback{border-left:3px solid #848484;background:#f3f3f3;padding:10px 13px;margin:10px 0}.feedback.miss{background:#f3f3f3;border-color:#7b7b7b}.saved{font-size:.85rem;color:#666666}.resourceLinks{display:flex;flex-wrap:wrap;gap:8px}.resourceLinks a,a{color:#4b4b4b;text-underline-offset:3px}.resourceLinks a{font-size:.92rem;padding:4px 9px;border:1px solid #dedede;border-radius:6px;text-decoration:none}.resourceLinks a:hover{text-decoration:underline}.filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;padding:16px 20px;margin-bottom:17px}.filters label{display:grid;gap:3px;font-size:.88rem}.filters input{min-width:min(260px,75vw)}.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.source,.entry{padding:17px 19px}.source a{display:block;font-size:1.04rem;font-weight:650;margin:9px 0 5px}.source p,.entry p{font-size:.94rem}.entries{display:grid;gap:13px}.entry h3{margin:6px 0}.entry details{margin:9px 0}.entry summary{cursor:pointer}.empty{padding:26px;text-align:center;background:white;border:1px dashed #c4c4c4;border-radius:12px}footer{margin:36px 0 20px;border-top:1px solid #dbdbdb;padding-top:14px;display:flex;justify-content:space-between;gap:9px;font-size:.83rem}#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#333333;color:white;padding:9px 18px;border-radius:8px;z-index:2}.noteRow{max-width:640px}details p{margin:6px 0}.long{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.65;cursor:default}@media(max-width:880px){.grid{grid-template-columns:212px minmax(0,1fr);gap:12px}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.cover,.body,.card{padding:19px}}@media(max-width:670px){.top{flex-wrap:wrap;padding:12px 0 0;gap:2px}.brand{width:100%}.top nav{width:100%;justify-content:space-between}.top button{padding:8px 12px}.mast{padding:17px 0;align-items:flex-start;gap:9px}.mast p{font-size:.9rem}.progressCard{width:95px;flex-shrink:0;padding:8px 10px}.meterText{display:block}.meterText strong{display:block}.grid,.library{grid-template-columns:1fr}.lessonList{display:flex;flex-wrap:wrap;gap:3px}.lessonList button{width:auto;padding:4px 6px}.track{padding:6px 12px}.sidehead{padding:7px 12px}.cover,.body,.card{padding:16px}footer{flex-direction:column}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.origin{padding:15px 18px;background:#f4f4f4;border-radius:9px;margin-top:20px}.origin p{font-size:.95rem;margin:5px 0 8px}.origin .resourceLinks a{background:white}.origin .adapt{margin:10px 0 0}.sidehead{background:#ffffff}.source{overflow-wrap:anywhere}
-.practiceBanner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 20px;background:#eaeaea;border:1px solid #cecece;border-radius:13px;margin-bottom:18px}.practiceBanner span{display:block;font-size:.92rem;color:#4c4c4c}.practiceBanner button{flex-shrink:0}.bankTools,.bankTracks{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.trackBtn{border:1px solid #cacaca;background:#ffffff;border-radius:10px;padding:10px 16px;font-weight:650}.trackBtn.on{background:#3d3d3d;color:white}.trackBtn small{margin-left:7px;font-weight:400}.entry .prompt{font-size:1.05rem;margin:9px 0 12px}.entry .cardTitle small{max-width:72%;overflow-wrap:anywhere}.origin summary{cursor:pointer}.bankTools button{padding:6px 13px}#ivpanel>.muted,#iqList>.muted{margin-bottom:12px}@media(max-width:670px){.top button{font-size:.89rem;padding:8px}.practiceBanner{align-items:flex-start;flex-direction:column}.bankTracks{display:grid;grid-template-columns:1fr 1fr}.trackBtn{padding:8px}.filters select{max-width:87vw}}
-.roleGuide{border:1px solid #d3d3d3;border-radius:12px;background:#ffffff;padding:15px 20px;margin-bottom:13px}.roleGuide summary{font-weight:700;color:#4a4a4a;cursor:pointer}.roleGuide p{margin:7px 0;font-size:.94rem}.roleGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.roleGrid article{padding:12px;background:#f4f4f4;border-radius:9px}.roleGrid button{font-size:.9rem;padding:3px 0;margin-right:10px;text-align:left}.paired{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e0e0e0;margin:0 0 16px;padding-bottom:12px}@media(max-width:670px){.roleGrid{grid-template-columns:1fr}.top nav{flex-wrap:wrap;justify-content:flex-start}.top nav button{min-height:42px}}
-.homeTracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px;align-items:start}.homeTrack.card{margin:0;padding:22px}.homeTrack h2{font-size:1.25rem;color:#3d3d3d}.homeTrack p{margin:8px 0}.homeTrack small{color:#616161}.homeTrack details{border-top:1px solid #e7e7e7;margin-top:12px;padding-top:8px}.homeTrack summary{cursor:pointer}.homeLessons{display:grid}.homeLessons button{text-align:left;border-bottom:1px solid #eaeaea;padding:8px 0}.homeLessons small{white-space:nowrap}
-.routeLink{color:#494949;text-underline-offset:.2em;text-decoration-thickness:1px}.routeLink:hover{color:#2b2b2b}.solidLink{display:inline-block;padding:.52em 1em;background:#434343;border:1px solid #434343;color:#ffffff;border-radius:9px;text-decoration:none;font-weight:650}.solidLink:hover{color:white;background:#323232}.actionLink{display:inline-block;margin:.55rem 0;font-weight:650}.mapIntro,.projectIntro{background:#ececec;border:1px solid #d3d3d3;border-radius:15px;padding:22px 26px;margin-bottom:20px}.mapIntro{display:flex;justify-content:space-between;align-items:center;gap:1rem}.mapIntro h2,.syllabus h2,.courseRight h2,.projectIntro h2,.workStep h2{font:700 1.42rem/1.45 "Microsoft YaHei","PingFang SC",sans-serif;color:#393939}.homeTrack h2 a,.projectChoice h3 a{text-decoration:none}.homeTrack h2 a:hover,.projectChoice h3 a:hover{text-decoration:underline}.homePath{margin:12px 0 0;padding:10px 12px;background:#f3f3f3;color:#535353;border-left:3px solid #acacac;font-size:.91rem}.firstProject{font-size:.94rem;margin:12px 0}.crumb,.chapterNav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:14px;color:#6c6c6c;font-size:.93rem}.courseColumns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:20px}.courseColumns .card{margin:0 0 16px;padding:21px}.readingLayout{grid-template-columns:minmax(225px,.41fr) minmax(0,1fr)}.knowledgeTree{margin-top:12px}.knowledgeTree details{border-top:1px solid #e1e1e1;padding:9px 0}.knowledgeTree summary{cursor:pointer;font-weight:680;line-height:1.6}.knowledgeTree small{font-size:.78rem;font-weight:400;color:#6e6e6e;margin-left:10px;white-space:nowrap}.treeInside{border-left:2px solid #c8c8c8;padding-left:14px;margin:9px 0 2px 6px}.treeInside p{color:#646464;font-size:.92rem}.treeInside ul{list-style:none;margin:7px 0;padding:0}.treeInside li a{display:block;padding:5px 6px;font-size:.94rem;text-decoration:none;border-radius:5px}.treeInside li a:hover,.selectedNode{background:#ededed;color:#3d3d3d}.projectChoice{padding:15px 0;border-top:1px solid #e1e1e1}.projectChoice p,.projectChoice small{display:block;margin:5px 0;color:#5b5b5b}.projectList{margin-top:12px}.teachPaper{margin-bottom:16px}.teachHead{background:#e8e8e8;border-bottom:1px solid #d4d4d4;padding:21px 26px}.teachHead h2{font:700 1.65rem/1.5 "Microsoft YaHei",sans-serif;color:#303030;margin-top:4px}.teachPaper .body>h3{margin:16px 0 6px}.teachPaper .body>h3:first-child{margin-top:0}.exampleBox{border-left:4px solid #acacac;background:#f4f4f4;padding:17px 20px;border-radius:0 10px 10px 0}.exampleBox h3,.relatedWork strong{color:#404040}.worked{border-top:1px solid #dcdcdc;margin-top:10px;padding-top:8px}.relatedWork{display:grid;gap:5px;margin-top:15px}.readingLayout .chapterNav{justify-content:space-between}.projectIntro span{color:#575757;font-weight:650}.projectIntro p{margin-top:8px}.workStep.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px}.stepNumber{background:#e5e5e5;color:#464646;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:700}.workStep h3{margin:12px 0 2px;font-size:1rem}.workStep textarea{width:100%;min-height:75px}.workedAnswer{padding:10px 14px;border-radius:8px;background:#f2f2f2}.workedAnswer p{margin-top:7px}@media(max-width:780px){.courseColumns{grid-template-columns:1fr}.readingLayout>.syllabus{order:2}.courseColumns .card{padding:16px}.mapIntro{flex-wrap:wrap}.teachHead{padding:16px}.workStep.card{grid-template-columns:1fr}.stepNumber{width:29px;height:29px}.exampleBox{padding:13px}}
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf1ed"><title>情景研习室 · 学习工作台</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--control);outline-offset:3px}header{background:var(--accent);color:var(--on-accent)}.top,.wrap{width:min(1250px,94%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}.brand{font-weight:750;letter-spacing:.12em;font-size:1.19rem;display:flex;align-items:center;gap:12px}.mark{display:flex;align-items:flex-end;gap:3px;transform:skewY(-11deg);height:25px}.mark b{width:6px;height:14px;background:var(--faint)}.mark b:nth-child(2){height:23px}.mark b:nth-child(3){height:18px}.top nav{display:flex;align-self:stretch;gap:8px}.top button{color:var(--on-accent);background:none;border:0;border-bottom:3px solid transparent;padding:5px 17px}.top button.active{border-color:var(--line);color:var(--on-accent);font-weight:700}.mast{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:36px 0 27px}.eyebrow,.kicker{font-size:.83rem;letter-spacing:.07em;font-weight:700;color:var(--muted)}.line{display:inline-block;width:22px;height:3px;background:var(--control);vertical-align:middle;margin-right:9px}h1,h2,h3,p{margin:0}h1{font:700 clamp(1.9rem,3vw,2.65rem)/1.4 "Songti SC","SimSun",serif;letter-spacing:.06em;margin:4px 0}.mast p,.muted,.source p,footer{color:var(--muted)}.progressCard{width:200px;padding:13px 18px;background:var(--tint);border-radius:12px}.meterText{display:flex;align-items:center;justify-content:space-between;font-size:.9rem}.meterText strong{font-size:1.28rem}.meter{height:6px;background:var(--faint);border-radius:8px;margin:6px 0}.meter span{display:block;height:100%;background:var(--accent);border-radius:8px}.grid{display:grid;grid-template-columns:269px minmax(0,1fr);gap:22px;align-items:start}aside,.paper,.card,.filters,.source,.entry{border:1px solid var(--line);border-radius:15px;background:var(--paper)}.sidehead{padding:18px 19px 9px;font-weight:700}.track{width:100%;border:0;border-top:1px solid var(--faint);background:var(--surface);text-align:left;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:650}.track small,.count{font:normal .83rem/1.6 system-ui;color:var(--muted)}.track.chosen{color:var(--ink);background:var(--tint)}.lessonList{padding:4px 9px 10px}.lessonList button{width:100%;border:0;background:var(--paper);text-align:left;padding:9px 9px;font-size:.92rem;border-radius:7px;display:flex;gap:8px;align-items:center}.lessonList button:hover,.lessonList .here{background:var(--surface)}.lessonList .here{font-weight:700;color:var(--muted)}.disc{width:10px;height:10px;border:1px solid var(--control);border-radius:50%;flex-shrink:0}.here .disc{border:3px solid var(--accent)}.disc.done{background:var(--accent);border-color:var(--accent)}aside{overflow:hidden}.paper{overflow:hidden}.cover{background:var(--accent);color:var(--on-accent);padding:25px 30px 27px;position:relative;isolation:isolate;overflow:hidden}.cover:after{content:"";position:absolute;inset:0 0 0 68%;z-index:-1;opacity:.18;background:repeating-linear-gradient(128deg,transparent 0 13px,var(--control) 13px 14px)}.cover .kicker{color:var(--on-accent)}.cover h2{font:700 clamp(1.65rem,2.5vw,2.15rem)/1.4 "Songti SC","SimSun",serif;margin:6px 0 10px}.cover p{max-width:54em;color:var(--on-accent)}.body{padding:24px 30px}.body h3,.card h3,.reviewTitle{font-size:1.15rem;margin:0 0 12px}.method{padding-left:1.5em;margin:0}.method li{padding-left:.35em;margin:.55em 0}.method li::marker{color:var(--muted);font-weight:bold}.tableBox{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:0 0 20px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--faint)}th{background:var(--surface);color:var(--muted)}.card{padding:23px 28px;margin-top:15px}.cardTitle{display:flex;justify-content:space-between;align-items:center;gap:14px}.tag{display:inline-block;color:var(--muted);background:var(--tint);padding:2px 9px;border-radius:5px;font-size:.82rem}.question{border:0;border-top:1px solid var(--faint);padding:13px 0 5px;margin:12px 0}.question legend{font-weight:650;padding-right:10px}.opt{display:block;border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:8px 13px;cursor:pointer}.opt:hover,.opt:has(input:checked){background:var(--surface);border-color:var(--control)}.opt input{margin-right:8px;accent-color:var(--accent)}.label{display:block;font-weight:650;margin:14px 0 6px}textarea,input[type=search],select{border:1px solid var(--control);border-radius:8px;padding:9px 12px;background:var(--paper);color:var(--ink)}textarea{display:block;width:100%;resize:vertical;min-height:85px}.primary,.plain,.linkbtn{border:1px solid var(--accent);border-radius:8px;padding:8px 16px;font-weight:650}.primary{color:var(--on-accent);background:var(--accent)}.primary:hover{background:var(--accent)}.plain{background:var(--paper)}.linkbtn{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.feedback{border-left:3px solid var(--control);background:var(--surface);padding:10px 13px;margin:10px 0}.feedback.miss{background:var(--surface);border-color:var(--accent)}.saved{font-size:.85rem;color:var(--muted)}.resourceLinks{display:flex;flex-wrap:wrap;gap:8px}.resourceLinks a,a{color:var(--muted);text-underline-offset:3px}.resourceLinks a{font-size:.92rem;padding:4px 9px;border:1px solid var(--line);border-radius:6px;text-decoration:none}.resourceLinks a:hover{text-decoration:underline}.filters{display:flex;gap:14px;align-items:end;flex-wrap:wrap;padding:16px 20px;margin-bottom:17px}.filters label{display:grid;gap:3px;font-size:.88rem}.filters input{min-width:min(260px,75vw)}.library{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.source,.entry{padding:17px 19px}.source a{display:block;font-size:1.04rem;font-weight:650;margin:9px 0 5px}.source p,.entry p{font-size:.94rem}.entries{display:grid;gap:13px}.entry h3{margin:6px 0}.entry details{margin:9px 0}.entry summary{cursor:pointer}.empty{padding:26px;text-align:center;background:var(--paper);border:1px dashed var(--control);border-radius:12px}footer{margin:36px 0 20px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:9px;font-size:.83rem}#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:9px 18px;border-radius:8px;z-index:2}.noteRow{max-width:640px}details p{margin:6px 0}.long{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.65;cursor:default}@media(max-width:880px){.grid{grid-template-columns:212px minmax(0,1fr);gap:12px}.library{grid-template-columns:repeat(2,minmax(0,1fr))}.cover,.body,.card{padding:19px}}@media(max-width:670px){.top{flex-wrap:wrap;padding:12px 0 0;gap:2px}.brand{width:100%}.top nav{width:100%;justify-content:space-between}.top button{padding:8px 12px}.mast{padding:17px 0;align-items:flex-start;gap:9px}.mast p{font-size:.9rem}.progressCard{width:95px;flex-shrink:0;padding:8px 10px}.meterText{display:block}.meterText strong{display:block}.grid,.library{grid-template-columns:1fr}.lessonList{display:flex;flex-wrap:wrap;gap:3px}.lessonList button{width:auto;padding:4px 6px}.track{padding:6px 12px}.sidehead{padding:7px 12px}.cover,.body,.card{padding:16px}footer{flex-direction:column}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.origin{padding:15px 18px;background:var(--surface);border-radius:9px;margin-top:20px}.origin p{font-size:.95rem;margin:5px 0 8px}.origin .resourceLinks a{background:var(--paper)}.origin .adapt{margin:10px 0 0}.sidehead{background:var(--paper)}.source{overflow-wrap:anywhere}
+.practiceBanner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 20px;background:var(--tint);border:1px solid var(--line);border-radius:13px;margin-bottom:18px}.practiceBanner span{display:block;font-size:.92rem;color:var(--muted)}.practiceBanner button{flex-shrink:0}.bankTools,.bankTracks{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.trackBtn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 16px;font-weight:650}.trackBtn.on{background:var(--accent);color:var(--on-accent)}.trackBtn small{margin-left:7px;font-weight:400}.entry .prompt{font-size:1.05rem;margin:9px 0 12px}.entry .cardTitle small{max-width:72%;overflow-wrap:anywhere}.origin summary{cursor:pointer}.bankTools button{padding:6px 13px}#ivpanel>.muted,#iqList>.muted{margin-bottom:12px}@media(max-width:670px){.top button{font-size:.89rem;padding:8px}.practiceBanner{align-items:flex-start;flex-direction:column}.bankTracks{display:grid;grid-template-columns:1fr 1fr}.trackBtn{padding:8px}.filters select{max-width:87vw}}
+.roleGuide{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:15px 20px;margin-bottom:13px}.roleGuide summary{font-weight:700;color:var(--ink);cursor:pointer}.roleGuide p{margin:7px 0;font-size:.94rem}.roleGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.roleGrid article{padding:12px;background:var(--surface);border-radius:9px}.roleGrid button{font-size:.9rem;padding:3px 0;margin-right:10px;text-align:left}.paired{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--faint);margin:0 0 16px;padding-bottom:12px}@media(max-width:670px){.roleGrid{grid-template-columns:1fr}.top nav{flex-wrap:wrap;justify-content:flex-start}.top nav button{min-height:42px}}
+.homeTracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px;align-items:start}.homeTrack.card{margin:0;padding:22px}.homeTrack h2{font-size:1.25rem;color:var(--ink)}.homeTrack p{margin:8px 0}.homeTrack small{color:var(--muted)}.homeTrack details{border-top:1px solid var(--faint);margin-top:12px;padding-top:8px}.homeTrack summary{cursor:pointer}.homeLessons{display:grid}.homeLessons button{text-align:left;border-bottom:1px solid var(--faint);padding:8px 0}.homeLessons small{white-space:nowrap}
+.routeLink{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px}.routeLink:hover{color:var(--ink)}.solidLink{display:inline-block;padding:.52em 1em;background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);border-radius:9px;text-decoration:none;font-weight:650}.solidLink:hover{color:var(--on-accent);background:var(--accent)}.actionLink{display:inline-block;margin:.55rem 0;font-weight:650}.mapIntro,.projectIntro{background:var(--tint);border:1px solid var(--line);border-radius:15px;padding:22px 26px;margin-bottom:20px}.mapIntro{display:flex;justify-content:space-between;align-items:center;gap:1rem}.mapIntro h2,.syllabus h2,.courseRight h2,.projectIntro h2,.workStep h2{font:700 1.42rem/1.45 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink)}.homeTrack h2 a,.projectChoice h3 a{text-decoration:none}.homeTrack h2 a:hover,.projectChoice h3 a:hover{text-decoration:underline}.homePath{margin:12px 0 0;padding:10px 12px;background:var(--surface);color:var(--muted);border-left:3px solid var(--control);font-size:.91rem}.firstProject{font-size:.94rem;margin:12px 0}.crumb,.chapterNav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:14px;color:var(--muted);font-size:.93rem}.courseColumns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:20px}.courseColumns .card{margin:0 0 16px;padding:21px}.readingLayout{grid-template-columns:minmax(225px,.41fr) minmax(0,1fr)}.knowledgeTree{margin-top:12px}.knowledgeTree details{border-top:1px solid var(--faint);padding:9px 0}.knowledgeTree summary{cursor:pointer;font-weight:680;line-height:1.6}.knowledgeTree small{font-size:.78rem;font-weight:400;color:var(--muted);margin-left:10px;white-space:nowrap}.treeInside{border-left:2px solid var(--line);padding-left:14px;margin:9px 0 2px 6px}.treeInside p{color:var(--muted);font-size:.92rem}.treeInside ul{list-style:none;margin:7px 0;padding:0}.treeInside li a{display:block;padding:5px 6px;font-size:.94rem;text-decoration:none;border-radius:5px}.treeInside li a:hover,.selectedNode{background:var(--tint);color:var(--ink)}.projectChoice{padding:15px 0;border-top:1px solid var(--faint)}.projectChoice p,.projectChoice small{display:block;margin:5px 0;color:var(--muted)}.projectList{margin-top:12px}.teachPaper{margin-bottom:16px}.teachHead{background:var(--tint);border-bottom:1px solid var(--line);padding:21px 26px}.teachHead h2{font:700 1.65rem/1.5 "Microsoft YaHei",sans-serif;color:var(--ink);margin-top:4px}.teachPaper .body>h3{margin:16px 0 6px}.teachPaper .body>h3:first-child{margin-top:0}.exampleBox{border-left:4px solid var(--control);background:var(--surface);padding:17px 20px;border-radius:0 10px 10px 0}.exampleBox h3,.relatedWork strong{color:var(--ink)}.worked{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.relatedWork{display:grid;gap:5px;margin-top:15px}.readingLayout .chapterNav{justify-content:space-between}.projectIntro span{color:var(--muted);font-weight:650}.projectIntro p{margin-top:8px}.workStep.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:22px}.stepNumber{background:var(--tint);color:var(--ink);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:700}.workStep h3{margin:12px 0 2px;font-size:1rem}.workStep textarea{width:100%;min-height:75px}.workedAnswer{padding:10px 14px;border-radius:8px;background:var(--surface)}.workedAnswer p{margin-top:7px}@media(max-width:780px){.courseColumns{grid-template-columns:1fr}.readingLayout>.syllabus{order:2}.courseColumns .card{padding:16px}.mapIntro{flex-wrap:wrap}.teachHead{padding:16px}.workStep.card{grid-template-columns:1fr}.stepNumber{width:29px;height:29px}.exampleBox{padding:13px}}
 
-.kg{color:#202020;background:#fcfcfc;border:1px solid #d9d9d9;border-radius:12px;overflow:hidden;margin:0 0 22px}
+.kg{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 22px}
 .kg [hidden]{display:none!important}
-.kgToolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 19px;background:#fff;border-bottom:1px solid #e5e5e5}
+.kgToolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 19px;background:var(--paper);border-bottom:1px solid var(--faint)}
 .kgPath{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:.9rem;min-width:0}
-.kgPath strong{font-weight:650;color:#222}
-.kgPath>span{color:#999}
-.kgPath button,.kgFoot button{background:none;border:0;border-radius:3px;color:#333;cursor:pointer;font:inherit;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
-.kgSearch{background:#f7f7f7;border:1px solid #d6d6d6;border-radius:6px;display:flex;align-items:center;gap:6px;padding:0 9px;flex:0 1 236px;color:#444}
+.kgPath strong{font-weight:650;color:var(--ink)}
+.kgPath>span{color:var(--muted)}
+.kgPath button,.kgFoot button{background:none;border:0;border-radius:3px;color:var(--ink);cursor:pointer;font:inherit;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.kgSearch{background:var(--surface);border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;gap:6px;padding:0 9px;flex:0 1 236px;color:var(--ink)}
 .kgSearch>span{font-size:1.6rem;line-height:1}
-.kgSearch input{box-sizing:border-box;width:100%;min-width:0;border:0;border-radius:0;background:transparent;color:#222;font:inherit;font-size:.88rem;padding:7px 0}
-.kgSearch:focus-within{outline:2px solid #555;outline-offset:1px}
+.kgSearch input{box-sizing:border-box;width:100%;min-width:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;padding:7px 0}
+.kgSearch:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 .kgSearch input:focus-visible{outline:0}
-.kgStage{width:100%;min-height:270px;overflow:hidden;background-color:#fafafa;background-image:radial-gradient(circle,#dedede .75px,transparent 1px);background-size:18px 18px}
+.kgStage{width:100%;min-height:270px;overflow:hidden;background-color:var(--surface);background-image:radial-gradient(circle,var(--faint) .75px,transparent 1px);background-size:18px 18px}
 .kgMap{display:block;max-width:100%;user-select:none;-webkit-tap-highlight-color:transparent}
 .kgEdge{stroke-width:1.3;opacity:.45}
 .kgTwig{stroke-width:1;opacity:.27}
@@ -26,48 +26,113 @@
 .kgHit{fill:transparent;stroke:transparent;stroke-width:1.3}
 .kgHalo{stroke:var(--kg-dot);stroke-opacity:.24;stroke-width:1.1}
 .kgSpark{opacity:.63}
-.kgLabel{fill:#1b1b1b;stroke:#fafafa;stroke-width:4px;paint-order:stroke fill;stroke-linejoin:round;font-family:inherit;font-weight:640;letter-spacing:.012em;pointer-events:none}
+.kgLabel{fill:var(--heading);stroke:var(--surface);stroke-width:4px;paint-order:stroke fill;stroke-linejoin:round;font-family:inherit;font-weight:640;letter-spacing:.012em;pointer-events:none}
 .kgNode:focus{outline:none}
-.kgAction:hover .kgHalo,.kgAction:focus-visible .kgHalo{stroke-opacity:1;stroke-width:1.8;fill:#fff}
+.kgAction:hover .kgHalo,.kgAction:focus-visible .kgHalo{stroke-opacity:1;stroke-width:1.8;fill:var(--on-accent)}
 .kgAction:hover .kgLabel,.kgAction:focus-visible .kgLabel{text-decoration:underline}
-.kgAction:focus-visible .kgHit{stroke:#333;stroke-dasharray:3 3}
-.kgFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e0e0e0;background:white;padding:9px 18px}
-.kgHint,.kgFoot button,.kgFound{color:#555;font-size:.84rem}
-.kgFoot button{white-space:nowrap;color:#333}
-.kgMatches,.kgDirectory{background:white;border-bottom:1px solid #dedede;max-height:260px;overflow:auto;padding:12px 18px}
-.kgMatches>a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 3px;border-bottom:1px solid #eee;text-decoration:none;font-size:.92rem;color:#222}
-.kgMatches>a small{font-size:.78rem;color:#626262;text-align:right}
-.kgDirectory{max-height:360px;border-top:1px solid #e1e1e1;border-bottom:0}
+.kgAction:focus-visible .kgHit{stroke:var(--accent);stroke-dasharray:3 3}
+.kgFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--faint);background:var(--paper);padding:9px 18px}
+.kgHint,.kgFoot button,.kgFound{color:var(--muted);font-size:.84rem}
+.kgFoot button{white-space:nowrap;color:var(--ink)}
+.kgMatches,.kgDirectory{background:var(--paper);border-bottom:1px solid var(--line);max-height:260px;overflow:auto;padding:12px 18px}
+.kgMatches>a{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 3px;border-bottom:1px solid var(--faint);text-decoration:none;font-size:.92rem;color:var(--ink)}
+.kgMatches>a small{font-size:.78rem;color:var(--muted);text-align:right}
+.kgDirectory{max-height:360px;border-top:1px solid var(--faint);border-bottom:0}
 .kgDirectory details{padding:6px 0}
 .kgDirectory summary{font-weight:640;cursor:pointer}
 .kgDirectory h3{font-size:.93rem;margin:10px 0 4px 12px}
 .kgDirectory ul{margin:0 0 9px 26px;padding-left:8px}
 .kgDirectory li{margin:4px 0}
-.kgDirectory a,.kgMatches>a:hover{color:#222;text-decoration:underline;text-underline-offset:3px}
+.kgDirectory a,.kgMatches>a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){.kgToolbar{padding:10px 12px;flex-wrap:wrap;gap:7px}.kgPath{flex:1 1 100%}.kgSearch{flex:1 1 100%}.kgFoot{padding:8px 11px;gap:7px}.kgHint,.kgFoot button{font-size:.79rem}.kgMatches>a{display:block}.kgMatches>a small{display:block;text-align:left}}
 
-:root{color-scheme:light;--ink:#181818;--muted:#565656;--hair:#d8d8d8;--paper:#fff;--surface:#f5f5f5}
-body{background:#fafafa;color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
-a{color:#242424;text-underline-offset:.22em}a:hover{color:#000;text-decoration-thickness:2px}
+:root{
+  color-scheme:light;
+  --canvas:#edf1ed;
+  --paper:#fafbf7;
+  --surface:#f1f4ee;
+  --tint:#e5eee6;
+  --ink:#2a3632;
+  --heading:#27362f;
+  --muted:#52625a;
+  --line:#cbd5cb;
+  --faint:#dbe2d8;
+  --control:#7e8d83;
+  --accent:#385f54;
+  --deep:#294a40;
+  --on-accent:#f8faf5;
+  --caution:#79582f;
+  --caution-bg:#f5eee2;
+  --example-bg:#eef2f4;
+  --example-rule:#738694;
+  --hair:var(--line);
+}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+a{color:var(--ink);text-underline-offset:.22em}a:hover{color:var(--heading);text-decoration-thickness:2px}
 button,a,input,select,textarea,summary{touch-action:manipulation}
-:focus-visible{outline:2px solid #171717!important;outline-offset:3px}
-header{background:#fff;color:var(--ink);border-bottom:1px solid #d4d4d4}
-.top,.wrap{width:min(1160px,92%)}.brand{letter-spacing:.02em;color:#161616}.mark{transform:none;gap:3px;align-items:center}.mark b{width:4px;background:#161616;border-radius:3px}.mark b:nth-child(2){height:24px}.top button{color:#505050}.top button.active,.top button:hover{color:#111;background:#f6f6f6}.top button.active{border-color:#161616}
-.mast{padding:36px 0 16px}.eyebrow{display:none}h1{font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(1.8rem,3.6vw,3.05rem);letter-spacing:-.055em;color:#111}.mast p{max-width:72ch;color:#505050}.progressCard{background:transparent;border:1px solid var(--hair);border-radius:8px;padding:9px 13px;min-width:155px}.meter{height:3px}.meter span{background:#262626}
-button.primary,.solidLink{color:#fff;background:#202020;border:1px solid #202020}.primary:hover,.solidLink:hover{background:#000;color:white}button.plain,.buttonLink{background:white;border:1px solid #bcbcbc;color:#202020}.plain:hover,.buttonLink:hover{background:#eee;color:#111}
+:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px}
+header{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.top,.wrap{width:min(1160px,92%)}.brand{letter-spacing:.02em;color:var(--heading)}.mark{transform:none;gap:3px;align-items:center}.mark b{width:4px;background:var(--deep);border-radius:3px}.mark b:nth-child(2){height:24px}.top button{color:var(--muted)}.top button.active,.top button:hover{color:var(--heading);background:var(--surface)}.top button.active{border-color:var(--accent)}
+.mast{padding:36px 0 16px}.eyebrow{display:none}h1{font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(1.8rem,3.6vw,3.05rem);letter-spacing:-.055em;color:var(--heading)}.mast p{max-width:72ch;color:var(--muted)}.progressCard{background:transparent;border:1px solid var(--hair);border-radius:8px;padding:9px 13px;min-width:155px}.meter{height:3px}.meter span{background:var(--accent)}
+button.primary,.solidLink{color:var(--on-accent);background:var(--deep);border:1px solid var(--accent)}.primary:hover,.solidLink:hover{background:var(--deep);color:var(--on-accent)}button.plain,.buttonLink{background:var(--paper);border:1px solid var(--control);color:var(--ink)}.plain:hover,.buttonLink:hover{background:var(--tint);color:var(--heading)}
 .card,.paper,.entry,.filters,.source,.kg,.teachHead,.projectIntro,.practiceBanner,.roleGuide,aside{box-shadow:none}.card,.paper,.entry,.filters,.source,.kg{border-color:var(--hair);border-radius:9px}
-h2,h3,.teachHead h2,.courseColumns h2,.homeTrack h2,.exampleBox h3,.relatedWork strong,.projectIntro h2,.workStep h2{color:#202020}
-.atlasMeta{display:flex;align-items:center;gap:12px;color:#555;margin:0 0 17px;font-size:.88rem;flex-wrap:wrap}.atlasMeta i{width:3px;height:3px;border-radius:50%;background:#777}.resumeLink{margin-left:auto;text-decoration:none;font-weight:650}
-.sectionLine,.scoreLine{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sectionLine{margin:28px 0 12px}.sectionLine span{color:var(--muted);font-size:.9rem}.sectionLine h2,.mockIntro h2{font-size:1.5rem}.homeTracks .homeTrack{padding:18px}.homeTrack h3 a{text-decoration:none}.homeProjectLinks,.pastSets{display:grid;gap:8px;margin-top:10px}.homeProjectLinks a,.pastSets a{display:block;border-top:1px solid #e5e5e5;padding:7px 0 0;font-size:.94rem}
-.teachHead,.projectIntro,.mapIntro,.practiceBanner{background:#f1f1f1;color:#222;border-color:#d6d6d6}.cover{background:#292929}.cover h2,.cover .kicker{color:#fff}.teachHead .kicker,.kicker{color:#575757}.courseRight .resourceLinks a,.resourceLinks a{color:#242424}
-.analogy,.sourceNote,.workRecipe{background:#f6f6f6;border:1px solid #ddd;border-radius:6px;padding:11px 15px;margin:15px 0;color:#242424}.analogy summary,.workRecipe summary,.gradeExplain summary,.scoreCard summary{cursor:pointer;font-weight:620}.analogy p,.sourceNote p{margin-top:7px}.analogy strong{font-size:.89rem}.procedureList{padding:0;list-style:none;counter-reset:action;display:grid;gap:0;margin:12px 0 20px}.procedureList li{counter-increment:action;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #e3e3e3}.procedureList li:before{content:counter(action,decimal-leading-zero);font:500 .82rem/1.9 "IBM Plex Mono",monospace;color:#696969}
-.exampleBox{background:#f5f5f5;border-left:3px solid #4f4f4f}.transferBox{margin:22px 0 0;padding:17px 0 0;border-top:2px solid #313131}.transferBox label,.roundForm label{display:block;font-weight:650;margin:12px 0 5px}.transferBox textarea,.roundForm textarea{width:100%;margin-bottom:9px}.tryResult .worked{padding:10px 14px;border-left:3px solid #6c6c6c;background:#f4f4f4}
-.buttonLink,.primary,.plain,.solidLink{border-radius:6px}.buttonLink{display:inline-block;text-decoration:none;padding:8px 14px;font-weight:600}.backLink{display:inline-block;margin:0 0 14px}.footLinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}.mockIntro{background:#fff;border:1px solid #ccc;border-left:4px solid #1c1c1c;border-radius:8px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin:15px 0}.mockIntro p,.gradeExplain p{color:#555}.mockIntro .row{margin:0;flex-shrink:0}
-.examProgress{display:flex;width:min(260px,75%);gap:6px;margin:0 0 16px}.examProgress span{height:5px;flex:1;background:#ddd;border-radius:3px}.examProgress .filled{background:#303030}
-.examPaper,.scoreCard{max-width:900px}.examPaper h3{margin:15px 0 2px;font-size:1rem}.largePrompt{font-size:1.12rem;margin-top:8px}.roundForm{margin-top:18px;border-top:1px solid #ddd}.gradeExplain{margin:16px 0;color:#383838}.gradeExplain p{max-width:80ch;margin-top:7px}
-.scoreLine strong{font-size:1.5rem;color:#171717;white-space:nowrap}.scoreLine small,.pointRows small{font-size:.85rem;color:#555}.scoreCard details{margin-top:12px}.scoreCard blockquote{padding:9px 14px;margin:10px 0;border-left:2px solid #888;background:#f5f5f5}.pointRows{list-style:none;margin:0;padding:0}.pointRows li{padding:11px 0;border-top:1px solid #ddd}.pointRows li>div{display:flex;gap:10px;justify-content:space-between}.pointRows p{font-size:.92rem;color:#555;overflow-wrap:anywhere}
+h2,h3,.teachHead h2,.courseColumns h2,.homeTrack h2,.exampleBox h3,.relatedWork strong,.projectIntro h2,.workStep h2{color:var(--ink)}
+.atlasMeta{display:flex;align-items:center;gap:12px;color:var(--muted);margin:0 0 17px;font-size:.88rem;flex-wrap:wrap}.atlasMeta i{width:3px;height:3px;border-radius:50%;background:var(--accent)}.resumeLink{margin-left:auto;text-decoration:none;font-weight:650}
+.sectionLine,.scoreLine{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sectionLine{margin:28px 0 12px}.sectionLine span{color:var(--muted);font-size:.9rem}.sectionLine h2,.mockIntro h2{font-size:1.5rem}.homeTracks .homeTrack{padding:18px}.homeTrack h3 a{text-decoration:none}.homeProjectLinks,.pastSets{display:grid;gap:8px;margin-top:10px}.homeProjectLinks a,.pastSets a{display:block;border-top:1px solid var(--faint);padding:7px 0 0;font-size:.94rem}
+.teachHead,.projectIntro,.mapIntro,.practiceBanner{background:var(--surface);color:var(--ink);border-color:var(--line)}.cover{background:var(--accent)}.cover h2,.cover .kicker{color:var(--on-accent)}.teachHead .kicker,.kicker{color:var(--muted)}.courseRight .resourceLinks a,.resourceLinks a{color:var(--ink)}
+.analogy,.sourceNote,.workRecipe{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:11px 15px;margin:15px 0;color:var(--ink)}.analogy summary,.workRecipe summary,.gradeExplain summary,.scoreCard summary{cursor:pointer;font-weight:620}.analogy p,.sourceNote p{margin-top:7px}.analogy strong{font-size:.89rem}.procedureList{padding:0;list-style:none;counter-reset:action;display:grid;gap:0;margin:12px 0 20px}.procedureList li{counter-increment:action;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--faint)}.procedureList li:before{content:counter(action,decimal-leading-zero);font:500 .82rem/1.9 "IBM Plex Mono",monospace;color:var(--muted)}
+.exampleBox{background:var(--surface);border-left:3px solid var(--accent)}.transferBox{margin:22px 0 0;padding:17px 0 0;border-top:2px solid var(--accent)}.transferBox label,.roundForm label{display:block;font-weight:650;margin:12px 0 5px}.transferBox textarea,.roundForm textarea{width:100%;margin-bottom:9px}.tryResult .worked{padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface)}
+.buttonLink,.primary,.plain,.solidLink{border-radius:6px}.buttonLink{display:inline-block;text-decoration:none;padding:8px 14px;font-weight:600}.backLink{display:inline-block;margin:0 0 14px}.footLinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}.mockIntro{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin:15px 0}.mockIntro p,.gradeExplain p{color:var(--muted)}.mockIntro .row{margin:0;flex-shrink:0}
+.examProgress{display:flex;width:min(260px,75%);gap:6px;margin:0 0 16px}.examProgress span{height:5px;flex:1;background:var(--faint);border-radius:3px}.examProgress .filled{background:var(--accent)}
+.examPaper,.scoreCard{max-width:900px}.examPaper h3{margin:15px 0 2px;font-size:1rem}.largePrompt{font-size:1.12rem;margin-top:8px}.roundForm{margin-top:18px;border-top:1px solid var(--line)}.gradeExplain{margin:16px 0;color:var(--ink)}.gradeExplain p{max-width:80ch;margin-top:7px}
+.scoreLine strong{font-size:1.5rem;color:var(--heading);white-space:nowrap}.scoreLine small,.pointRows small{font-size:.85rem;color:var(--muted)}.scoreCard details{margin-top:12px}.scoreCard blockquote{padding:9px 14px;margin:10px 0;border-left:2px solid var(--control);background:var(--surface)}.pointRows{list-style:none;margin:0;padding:0}.pointRows li{padding:11px 0;border-top:1px solid var(--line)}.pointRows li>div{display:flex;gap:10px;justify-content:space-between}.pointRows p{font-size:.92rem;color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:720px){.top,.wrap{width:94%}.mast{padding-top:20px}.progressCard{min-width:0;width:auto}.mockIntro{display:block;padding:16px}.mockIntro .row{margin-top:10px}.top nav{gap:1px}.top button{padding:6px}.homeTracks{grid-template-columns:1fr}.gradeExplain{font-size:.94rem}.resumeLink{margin-left:0}.courseColumns .card,.workStep.card{padding:15px}.sectionLine{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+a,.routeLink,.resourceLinks a,.courseRight .resourceLinks a,.kgDirectory a,.kgPath button,.kgFoot button,.linkbtn{color:var(--accent)}
+a:hover,.routeLink:hover{color:var(--deep)}
+.top button.active,.track.chosen,.lessonList .here,.treeInside .selectedNode{color:var(--deep);background:var(--tint)}
+.top button.active{border-color:var(--accent)}
+button.primary,.solidLink,.trackBtn.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+button.primary:hover,.solidLink:hover,.trackBtn.on:hover{color:var(--on-accent);background:var(--deep);border-color:var(--deep)}
+.trackBtn:not(.on):hover,.plain:hover,.buttonLink:hover{background:var(--tint)}
+button.plain,.buttonLink,textarea,input[type=search],select{border-color:var(--control)}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
+.kgSearch input{background:transparent;border:0}
+.teachHead,.projectIntro,.mapIntro,.practiceBanner,.tryResult .worked,.feedback{background:var(--tint)}
+.exampleBox{background:var(--example-bg);border-left-color:var(--example-rule)}
+.feedback.miss,.scoreCard[data-rating="review"] .scoreLine strong{color:var(--caution)}
+.feedback.miss{background:var(--caution-bg);border-color:var(--caution)}
+.scoreCard[data-rating="pass"] .scoreLine strong,.atlasMeta .resumeLink{color:var(--accent)}
+::selection{background:#c9ded2;color:var(--heading)}
+
+.studyBoard{display:grid;grid-template-columns:minmax(170px,.27fr) 1fr;border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden}
+.boardSummary{background:var(--tint);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;gap:10px;border-right:1px solid var(--line)}
+.boardSummary h2{font-size:1rem}.boardSummary p,.boardSummary>a{color:var(--muted);font-size:.88rem}.boardSummary p strong{color:var(--ink)}.boardSummary>a{margin-top:8px;color:var(--accent)}
+.completionRing{width:132px;aspect-ratio:1;border-radius:50%;padding:9px;background:conic-gradient(var(--accent) var(--portion),#cbd9cc 0)}
+.completionRing>div{height:100%;border-radius:50%;background:var(--tint);display:grid;align-content:center;justify-items:center}
+.completionRing strong{font-size:2.4rem;line-height:1.15;font-variant-numeric:tabular-nums}.completionRing small{font-size:1rem;margin-left:2px}.completionRing span{font-size:.8rem;color:var(--muted)}
+.boardDetail{min-width:0;padding:16px 24px 9px}.boardDetail table{margin:0}.boardDetail caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.boardDetail th,.boardDetail td{padding:8px 10px;vertical-align:middle;background:transparent}.boardDetail th:first-child{padding-left:0}.boardDetail thead th{color:var(--muted);font-size:.85rem;font-weight:550;white-space:nowrap}
+.boardDetail tbody th{font-size:.96rem}.boardDetail th a,.countLink{text-decoration:none}.boardDetail a:hover{text-decoration:underline}
+.boardDetail .countLink{white-space:nowrap;font-variant-numeric:tabular-nums}.boardDetail tbody tr:last-child>*{border:0}
+.progressMetric{min-width:82px}.progressMetric>div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+.progressMetric strong{font-size:.9rem}.progressMetric small{font-size:.79rem;color:var(--muted)}.compactLabel{display:none}
+.progressMetric progress{--bar:#6a7d8b;display:block;appearance:none;width:100%;height:5px;margin-top:3px;overflow:hidden;border:0;border-radius:4px;background:var(--faint);color:var(--bar)}
+.doneMetric progress{--bar:var(--accent)}.progressMetric progress::-webkit-progress-bar{background:var(--faint)}
+.progressMetric progress::-webkit-progress-value{background:var(--bar);border-radius:4px}.progressMetric progress::-moz-progress-bar{background:var(--bar)}
+.boardKey{padding:7px 0;border-top:1px solid var(--faint);font-size:.86rem;color:var(--muted)}.boardKey summary{cursor:pointer}.boardKey p{max-width:72ch}
+@media(max-width:900px){.studyBoard{grid-template-columns:150px 1fr}.boardDetail{padding:10px 12px 5px}.boardDetail td,.boardDetail th{padding:7px}.completionRing{width:112px}}
+@media(max-width:730px){
+ .studyBoard{display:block}.boardSummary{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;border:0;border-bottom:1px solid var(--line);padding:12px 15px}.completionRing{width:64px;padding:5px;grid-column:1;grid-row:1/3}.completionRing strong{font-size:1.35rem}.completionRing small{font-size:.72rem}.completionRing span{display:none}
+ .boardSummary h2,.boardSummary p{grid-column:2}.boardSummary h2{grid-row:1;align-self:end}.boardSummary p{grid-row:2;align-self:start}.boardSummary>a{grid-column:3;grid-row:1/3;margin:0}
+ .boardDetail table,.boardDetail tbody{display:block}.boardDetail thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .boardDetail tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;padding:10px 0;border-bottom:1px solid var(--faint)}
+ .boardDetail tbody th,.boardDetail tbody td{display:block;padding:0;border:0}.boardDetail tbody th{grid-column:1/-1}
+ .compactLabel{display:inline;color:var(--muted);font-size:.8rem}.progressMetric strong{margin-right:auto}
+ .countLink{font-size:.8rem}.boardDetail td:nth-child(4) .countLink::before{content:"面试 "}.boardDetail td:nth-child(5) .countLink::before{content:"待巩固 "}
+ .boardDetail tr:last-child{border:0}
+}
 </style></head><body>
 <header><div class="top"><div class="brand"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>情景研习室</div><nav aria-label="主导航"><button data-page="learn">学习台</button><button data-social-home>人情世故与情商</button><button data-page="interview">模拟面试</button><button data-page="resources">资源库</button><button data-page="review">测试复盘</button></nav></div></header>
 <div class="wrap"><div class="mast"><div><div class="eyebrow"><span class="line"></span>个人学习手册</div><h1 id="heading"></h1><p id="subtitle"></p></div><div class="progressCard"><div class="meterText"><span>已练情景</span><strong id="counter"></strong></div><div class="meter"><span id="fill"></span></div></div></div><main id="main"></main><footer>情景研习室 <span>学习记录保存在当前浏览器 · 情景题均为自拟练习</span></footer></div>
@@ -2441,7 +2506,7 @@ const latest=x=>attempts(x).at(-1);
 function toast(msg){const box=document.getElementById("notice");box.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>box.textContent="",2400)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(saved));persistent=true}catch(e){persistent=false;toast("浏览器未能保存，本次记录仅在当前页面有效。")}}
 function jump(x,retry=false){setRoute("#lesson/"+x);id=x;saved.lastCoursePath="lesson/"+x;saved.last=x;saved.lastVisit=true;if(retry)saved.drafts[x]={a:[null,null],w:""};persist();page="lesson";render();if(retry)document.getElementById("test").scrollIntoView();else window.scrollTo(0,0)}
-function shell(){document.querySelector(".meterText span").textContent="已练情景";const meta={interview:["情景模拟面试",""],course:["课程知识树",""],concept:["课程学习",""],project:["业务实训",""],learn:["情景学习台","从业务知识到工作交付"],lesson:["课程学习",getLesson(id).title],resources:["学习资源库","按方向、类型或关键词查找课程、经验帖、公告和书籍。"],review:["测试复盘","回看每次作答、错因和行动，把还不熟的情景再练一次。"]};
+function shell(){document.querySelector('.progressCard').hidden=page==='learn';document.querySelector(".meterText span").textContent="已练情景";const meta={interview:["情景模拟面试",""],course:["课程知识树",""],concept:["课程学习",""],project:["业务实训",""],learn:["情景学习台","从业务知识到工作交付"],lesson:["课程学习",getLesson(id).title],resources:["学习资源库","按方向、类型或关键词查找课程、经验帖、公告和书籍。"],review:["测试复盘","回看每次作答、错因和行动，把还不熟的情景再练一次。"]};
 document.querySelector("#heading").textContent=meta[page][0];document.querySelector("#subtitle").textContent=meta[page][1];
 const n=new Set(saved.history.map(a=>a.id)).size;if(page==="lesson" && id.startsWith("4-")){document.querySelector("#heading").textContent="人情世故与情商";document.querySelector("#subtitle").textContent="从一段具体对话开始，练习表达、倾听、边界和事后补救。"}
 document.querySelector("#counter").textContent=n+" / "+total;document.querySelector("#fill").style.width=100*n/total+"%";
@@ -2479,7 +2544,7 @@ else if(el.id==="note"||el.id==="self"){const a=saved.history.find(x=>x.time===N
 else if(el.id==="search"){search=el.value;matches()}}
 document.addEventListener("input",capture);document.addEventListener("change",e=>{const el=e.target;if(el.id==="lt"){libTrack=el.value;matches()}else if(el.id==="kind"){kind=el.value;matches()}else if(el.id==="rf"){reviewFilter=el.value;reviewView()}else if(el.id==="self")capture(e)});
 document.addEventListener("submit",e=>{if(e.target.id!=="quiz")return;e.preventDefault();const form=e.target, l=getLesson(id), answers=[0,1].map(i=>Number(new FormData(form).get("q"+i)));let written=form.querySelector("textarea");if(!written.value.trim()){written.focus();toast("先写下你的情景作答。");return}
-const score=l.qs.filter((q,i)=>q[2]===answers[i]).length;saved.history.push({id,time:Date.now(),a:answers,w:written.value.trim(),score,note:"",self:"待自评"});delete saved.drafts[id];persist();render();document.querySelector("#test").scrollIntoView();toast("已完成本次测试")});
+const score=l.qs.filter((q,i)=>q[2]===answers[i]).length;recordNode(lessonConcept(id).key,2);saved.history.push({id,time:Date.now(),a:answers,w:written.value.trim(),score,note:"",self:"待自评"});delete saved.drafts[id];persist();render();document.querySelector("#test").scrollIntoView();toast("已完成本次测试")});
 
 
 const interviewKey="study-room-interview-v1";
@@ -2553,8 +2618,8 @@ function practiceSize(x){
 function dashboard(){
   const count=[...courseNodes.values()].length;
   const resume=saved.lastCoursePath || (saved.lastVisit && ids.includes(saved.last)?"lesson/"+saved.last:"");
-  courseHeader("课程知识图谱","从五个方向展开章节，点开知识点就能看操作步骤、示范案例和同类练习。");
-  main.innerHTML='<div class="atlasMeta"><span>'+trackOrder.length+' 个方向</span><i></i><span>'+courseTrees.reduce((sum,x)=>sum+x.length,0)+' 章</span><i></i><span>'+count+' 个知识点</span>'+(resume?routeLink(resume,"继续上次学习 →","resumeLink"):'')+'</div><div id="homeGraph"></div><div class="sectionLine"><h2>业务实训</h2><span>'+workshops.length+' 项完整任务</span></div><div class="homeTracks">'+trackOrder.map(t=>'<article class="card homeTrack"><h3>'+routeLink("course/"+t,tracks[t])+'</h3><div class="homeProjectLinks">'+workshops.filter(p=>p.track===t).map(p=>routeLink("project/"+p.key,p.title)).join("")+'</div></article>').join("")+'</div>';
+  courseHeader("学习进度总览","查看五个方向读到了哪一步，还有哪些案例可以练。");
+  main.innerHTML='<div id="progressOverview">'+progressPanel()+'</div><div class="sectionLine"><h2 id="graphHeading" tabindex="-1">课程知识图谱</h2></div><div class="atlasMeta"><span>'+trackOrder.length+' 个方向</span><i></i><span>'+courseTrees.reduce((sum,x)=>sum+x.length,0)+' 章</span><i></i><span>'+count+' 个知识点</span>'+(resume?routeLink(resume,"继续上次学习 →","resumeLink"):'')+'</div><div id="homeGraph"></div><div class="sectionLine"><h2>业务实训</h2><span>'+workshops.length+' 项完整任务</span></div><div class="homeTracks">'+trackOrder.map(t=>'<article class="card homeTrack"><h3>'+routeLink("course/"+t,tracks[t])+'</h3><div class="homeProjectLinks">'+workshops.filter(p=>p.track===t).map(p=>routeLink("project/"+p.key,p.title)).join("")+'</div></article>').join("")+'</div>';
   mountKnowledgeGraph(document.getElementById("homeGraph"));
 }
 function setRoute(hash){
@@ -2654,6 +2719,7 @@ function directionView(){
   main.innerHTML=trail(t,"课程总览")+'<div class="courseColumns"><section class="card syllabus"><h2>课程知识树</h2>'+treeMarkup(t)+'</section><div class="courseRight"><section class="card"><h2>按实际任务学</h2><div class="projectList">'+projectChoices(t)+'</div></section><section class="card"><h2>延伸课程</h2><div class="resourceLinks">'+teachingLinks[t].map(([title,url])=>'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(title)+'</a>').join("")+'</div><p class="muted">部分外部课程需要登录，站内文字讲解和练习可直接使用。</p></section></div></div>';
 }
 function readNode(n){
+  recordNode(n.key,1);
   const paired=workshops.filter(p=>p.steps.some(s=>s.node===n.key));
   const note=methodNotes[n.key];
   return '<article class="paper teachPaper"><div class="teachHead"><div class="kicker">'+esc(courseTrees[n.track][n.chapter].name)+'</div><h2>'+esc(n.name)+'</h2></div><div class="body"><h3>先理解</h3><p>'+esc(n.concept)+'</p>'+analogyBox(n)+'<h3>现场怎样做</h3><p>'+esc(n.method)+'</p><ol class="procedureList">'+n.steps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol>'+
@@ -2707,7 +2773,7 @@ function mountKnowledgeGraph(host) {
   if (!host) return;
   if (host._stopCourseMap) host._stopCourseMap();
 
-  const colors = ["#323232", "#5b5b5b", "#484848", "#292929", "#686868"];
+  const colors = ["#586e82", "#847048", "#85665c", "#426c62", "#736b82"];
   const allNodes = [...courseNodes.values()];
   let track = null, chapter = null, drawnWidth = 0;
   const mapId = "coursegraph-" + (mountKnowledgeGraph.serial = (mountKnowledgeGraph.serial || 0) + 1);
@@ -2751,7 +2817,7 @@ function mountKnowledgeGraph(host) {
     const hitHeight=r+size+10+wrapLabel(title,wrap).length*(size+3);
     parts.nodes.push('<'+tag+action+' aria-label="'+encode(a11y)+'" class="kgNode '+(action?'kgAction':'kgAnchor')+'" style="--kg-dot:'+dye+'"><title>'+encode(a11y)+'</title>'+
       '<rect x="'+(x-hitWidth/2)+'" y="'+(y-r-6)+'" width="'+hitWidth+'" height="'+hitHeight+'" rx="9" class="kgHit"/>'+
-      circle(x,y,r+5,"transparent","kgHalo")+circle(x,y,r,dye)+circle(x-r*.2,y-r*.2,Math.max(1,r*.25),"#fff","kgSpark")+
+      circle(x,y,r+5,"transparent","kgHalo")+circle(x,y,r,dye)+circle(x-r*.2,y-r*.2,Math.max(1,r*.25),"var(--on-accent)","kgSpark")+
       labelText(x,textY,title,wrap,size)+'</'+tag+'>');
   }
   function cluster(x,y,t,spread,leafs,chapterOnly=false){
@@ -2793,7 +2859,7 @@ function mountKnowledgeGraph(host) {
         cluster(x,y,overview?val:track,Math.min(small?32:55,w*.093),overview?null:courseTrees[track][val].nodes,!overview);
         addNode(x,y,display,dye,overview?8:7,{click:overview?'t'+val:'c'+track+'-'+val},{wrap:narrow?7:small?9:16,size:small?12:15});
       });
-      addNode(tx,ty,overview?"课程知识":tracks[track],overview?"#1c1c1c":color(track),overview?13:11,overview?{}:{click:"root"},{wrap:small?6:15,size:small?13:17});
+      addNode(tx,ty,overview?"课程知识":tracks[track],overview?"var(--heading)":color(track),overview?13:11,overview?{}:{click:"root"},{wrap:small?6:15,size:small?13:17});
       hint.textContent=overview?'点一个方向展开章节，也可以搜索知识点。':'点一个章节查看它连接的知识点。';
     }else{
       const ch=courseTrees[track][chapter], n=ch.nodes.length;
@@ -2922,7 +2988,7 @@ document.addEventListener("click",e=>{
  const btn=e.target.closest("[data-check-case]");if(!btn)return;
  const key=btn.dataset.checkCase,entry=saved.tryCases?.[key],box=btn.closest(".transferBox");
  if(!entry?.answer.trim()){toast("请先写下自己的做法。");box.querySelector("textarea").focus();return}
- entry.checked=true;persist();box.querySelector(".tryResult").innerHTML=transferSolution(courseNodes.get(key));
+ entry.checked=true;recordNode(key,2);persist();box.querySelector(".tryResult").innerHTML=transferSolution(courseNodes.get(key));
 });
 
 // Offline practice scoring. Only the question, its follow-up and its three published criteria are inputs.
@@ -3190,7 +3256,7 @@ function interviewForm(q,k,action){
 }
 function scoreCard(a){
  const q=bankMap[a.qid];
- return '<article class="card scoreCard"><div class="scoreLine"><h3>'+esc(q.topic)+'</h3><strong>'+a.score+' <small>/ 100</small></strong></div><p>'+esc(q.prompt)+'</p><p class="muted">补充条件 · '+esc(q.probe)+'</p><details open><summary>回答与采分明细</summary><blockquote class="long">'+esc(a.text)+'</blockquote><ol class="pointRows">'+a.points.map(p=>'<li><div><b>'+esc(p.label)+'</b><small>'+p.earned+' / '+p.max+'</small></div><p>'+ (p.evidence?'识别到「'+esc(p.evidence)+'」':'本次回答中未识别到对应证据。')+'</p></li>').join("")+'</ol></details></article>';
+ return '<article class="card scoreCard" data-rating="'+(a.score<60?"review":"pass")+'"><div class="scoreLine"><h3>'+esc(q.topic)+'</h3><strong>'+a.score+' <small>/ 100</small></strong></div><p>'+esc(q.prompt)+'</p><p class="muted">补充条件 · '+esc(q.probe)+'</p><details open><summary>回答与采分明细</summary><blockquote class="long">'+esc(a.text)+'</blockquote><ol class="pointRows">'+a.points.map(p=>'<li><div><b>'+esc(p.label)+'</b><small>'+p.earned+' / '+p.max+'</small></div><p>'+ (p.evidence?'识别到「'+esc(p.evidence)+'」':'本次回答中未识别到对应证据。')+'</p></li>').join("")+'</ol></details></article>';
 }
 function showMock(){
  const t=bankTrack,db=readRounds(t),s=liveSet(db);
@@ -3271,5 +3337,87 @@ function roundReviewLinks(){
  });
  return '<section><h2>随机面试复盘</h2><div class="entries">'+rows.join("")+'</div></section>';
 }
+
+// Each node has one monotonic marker so visits in different tabs can be merged.
+const progressPrefix="study-room-course-progress-v1/";
+const nodeStatus=new Map();
+
+function recordNode(key,level){
+  if(!courseNodes.has(key) || (nodeStatus.get(key)||0)>=level)return;
+  nodeStatus.set(key,level);
+  // A separate key for completion also prevents a concurrent read overwriting it.
+  try{localStorage.setItem(progressPrefix+level+"/"+key,"1")}catch{}
+}
+function loadCourseProgress(){
+  for(const key of courseNodes.keys()){
+    try{
+      const level=localStorage.getItem(progressPrefix+"2/"+key)?2:
+        localStorage.getItem(progressPrefix+"1/"+key)?1:0;
+      if(level)nodeStatus.set(key,Math.max(level,nodeStatus.get(key)||0));
+    }catch{break}
+  }
+  function importLesson(id,level){
+    if(ids.includes(id))recordNode(lessonConcept(id).key,level);
+  }
+  for(const a of saved.history)importLesson(a.id,2);
+  for(const [key,item] of Object.entries(saved.tryCases||{})){
+    if(item.checked||item.answer?.trim())recordNode(key,item.checked?2:1);
+  }
+  for(const [id,d] of Object.entries(saved.drafts)){
+    if(d.w?.trim()||d.a?.some(x=>x!=null))importLesson(id,1);
+  }
+  if(saved.lastVisit)importLesson(saved.last,1);
+  if(saved.lastCoursePath?.startsWith("concept/"))recordNode(saved.lastCoursePath.slice(8),1);
+}
+function trackProgress(t){
+  const nodes=trackNodes(t),db=readRounds(t);
+  const read=nodes.filter(n=>nodeStatus.has(n.key)).length;
+  const done=nodes.filter(n=>nodeStatus.get(n.key)===2).length;
+  const assigned=wrongIndex(db);
+  const latest=new Map();
+  function remember(id,time,pending){
+    if(!latest.has(id)||latest.get(id).time<=time)latest.set(id,{time,pending});
+  }
+  for(const set of db.sets){
+    const whole=failedSet(set);
+    for(const a of set.answers){
+      if(assigned.has(a.qid))remember(a.qid,whole?set.completed:a.time,whole||a.score<60);
+    }
+  }
+  for(const [id,attempts] of Object.entries(db.retries)){
+    const a=attempts.at(-1);
+    if(a&&assigned.has(id))remember(id,a.time,a.score<60);
+  }
+  const pending=[...latest.values()].filter(item=>item.pending).length;
+  return {t,read,done,total:nodes.length,rounds:db.sets.filter(s=>s.completed).length,pending};
+}
+function percentOf(n,total){return total?Math.round(n/total*100):0}
+function progressMetric(label,n,total,style){
+  const percent=percentOf(n,total);
+  return '<div class="progressMetric '+style+'"><div><span class="compactLabel">'+label+' </span><strong>'+percent+'%</strong><small>'+n+' / '+total+'</small></div><progress aria-label="'+label+'" max="'+total+'" value="'+n+'">'+percent+'%</progress></div>';
+}
+function progressPanel(){
+  const rows=trackOrder.map(trackProgress);
+  const sum=k=>rows.reduce((value,row)=>value+row[k],0);
+  const total=sum("total"),done=sum("done"),pct=percentOf(done,total);
+  return '<section class="studyBoard" aria-label="五个板块学习进度"><div class="boardSummary"><h2>整体完成度</h2><div class="completionRing" style="--portion:'+pct+'%"><div><strong>'+pct+'<small>%</small></strong><span>案例已完成</span></div></div><p><strong>'+done+'</strong> / '+total+' 个知识点</p><a href="#homeGraph" data-to-graph>查看知识图谱 ↓</a></div><div class="boardDetail"><table><caption>各板块学习情况</caption><thead><tr><th scope="col">学习板块</th><th scope="col">学习进度</th><th scope="col">练习完成度</th><th scope="col">面试</th><th scope="col">待巩固</th></tr></thead><tbody>'+rows.map(({t,read,done,total,rounds,pending})=>
+    '<tr data-progress-track="'+t+'"><th scope="row">'+routeLink("course/"+t,tracks[t])+'</th><td>'+progressMetric("已读",read,total,"readMetric")+'</td><td>'+progressMetric("已练",done,total,"doneMetric")+'</td><td>'+routeLink("bank/"+t,rounds+" 场","countLink")+'</td><td>'+routeLink("wrong/"+t,pending+" 题","countLink")+'</td></tr>'
+  ).join("")+'</tbody></table><details class="boardKey"><summary>进度怎么算？</summary><p>打开知识点计为已读。提交同类案例或该知识点的随堂测试计为已练，每个知识点只计一次。整体完成度按全部知识点计算。</p><p>面试统计已交齐三题的场次。入集题目在后续作答达标后移出待巩固数，历史作答仍保存在错题集。</p></details></div></section>';
+}
+document.addEventListener("click",e=>{
+  if(!e.target.closest("[data-to-graph]"))return;
+  e.preventDefault();
+  const graph=document.getElementById("graphHeading");
+  if(graph){graph.focus({preventScroll:true});graph.scrollIntoView({block:"start"})}
+});
+window.addEventListener("storage",e=>{
+  if(e.key?.startsWith(progressPrefix) && e.newValue){
+    const [level,key]=e.key.slice(progressPrefix.length).split("/");
+    if(courseNodes.has(key))nodeStatus.set(key,Math.max(nodeStatus.get(key)||0,Number(level)));
+  }else if(!e.key?.startsWith(mockPrefix))return;
+  const board=document.getElementById("progressOverview");
+  if(board)board.innerHTML=progressPanel();
+});
+loadCourseProgress();
 
 readRoute();</script></body></html>
